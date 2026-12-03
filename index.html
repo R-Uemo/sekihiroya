@@ -11,6 +11,7 @@
   <link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="" />
   <link id="favicon-icon" rel="icon" type="image/png" href="" />
   <title>おうえん｜せき ひろや選手（関 浩哉）</title>
+
   <script>
     // iPadホーム画面追加用のオリジナルボートアイコンを自動生成
     (function generateAppIcons() {
@@ -80,6 +81,7 @@
       }
     })();
   </script>
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Zen Maru Gothic & M PLUS Rounded 1c & Inter -->
@@ -92,12 +94,13 @@
         extend: {
           fontFamily: {
             sans: ['"Zen Maru Gothic"', '"M PLUS Rounded 1c"', 'Inter', 'sans-serif'],
-            num: ['Inter', '"M PLUS Rounded 1c"', 'sans-serif'],
+            num: ['Inter', '"M PLUS Rounded 1c"', 'sans-serif']
           }
         }
       }
     };
   </script>
+
   <style>
     /* こども向け立体カード＆ぷっくりボタン用カスタムスタイル */
     .kid-card {
@@ -221,17 +224,17 @@
   <!-- メインコンテナ -->
   <main class="max-w-3xl mx-auto px-3.5 sm:px-4 py-5 space-y-7 safe-bottom">
 
-    <!-- 通信ステータスバー（やさしい表示 ＆ 出場中表示プレビュー切替） -->
-    <div id="sync-status-bar" class="rounded-2xl bg-white/95 border-2 border-sky-200 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm">
-      <div class="flex items-center gap-2">
+    <!-- 通信ステータスバー（取得元バッジ・更新時刻・見本切替） -->
+    <div id="sync-status-bar" class="rounded-2xl bg-white/95 border-2 border-sky-200 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm">
+      <div class="flex items-center gap-2 min-w-0">
         <span id="status-dot" class="w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-emerald-200 shrink-0"></span>
-        <span id="status-text" class="text-slate-700 font-bold">じゅんびOK！</span>
+        <span id="status-text" class="text-slate-700 font-bold truncate">最新データを読み込み中...</span>
       </div>
-      <div class="flex items-center gap-2 text-slate-500 font-bold">
+      <div class="flex items-center gap-2 text-slate-500 font-bold shrink-0">
         <button id="btn-demo-live" onclick="toggleDemoLiveMode()" class="kid-btn px-2.5 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 border border-rose-300 text-[11px] font-black cursor-pointer">
           👀 得点率見本：OFF
         </button>
-        <span id="last-updated" class="text-[11px] sm:text-xs">かくにん: --</span>
+        <span id="last-updated" class="text-[11px] sm:text-xs font-num">かくにん: --:--</span>
       </div>
     </div>
 
@@ -279,17 +282,17 @@
         </div>
 
         <!-- 右側：きょうのレース状況 ＆ おうえんボタン -->
-        <div class="flex flex-col gap-3 sm:min-w-[245px]">
-          <div id="today-status-card" class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-3.5 transition-colors">
-            <div class="text-xs font-black text-sky-700 mb-1 flex items-center gap-1">
+        <div class="flex flex-col gap-3 sm:min-w-[250px]">
+          <div id="today-status-card" class="rounded-2xl bg-rose-50 border-2 border-rose-400 p-3.5 transition-colors">
+            <div class="text-xs font-black text-rose-700 mb-1 flex items-center gap-1">
               <span>📢</span>
               <span>きょうのレースは？</span>
             </div>
-            <div id="today-status-badge" class="text-base font-black text-slate-800 flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
-              <span>きょうはおやすみ！</span>
+            <div id="today-status-badge" class="text-base font-black text-rose-700 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+              <span>ボートレース徳山 G1 出場中！</span>
             </div>
-            <div id="today-status-sub" class="text-xs text-blue-600 mt-1 font-extrabold">つぎは 12/03〜 徳山G1 にむけてじゅんび中！</div>
+            <div id="today-status-sub" class="text-xs text-blue-700 mt-1 font-extrabold">きょうのレース：1R(6着) / 7R(4着)</div>
           </div>
 
           <!-- こども向け楽しい応援ボタン -->
@@ -320,17 +323,17 @@
           </h3>
         </div>
         <span id="live-standing-updated" class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-300 text-xs font-black">
-          初日 集計まち
+          初日 集計中
         </span>
       </div>
 
       <!-- 開催大会名 & 準優勝戦ボーダー判定バッジ -->
       <div class="rounded-2xl bg-white/95 border-2 border-rose-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
         <div class="text-xs sm:text-sm font-black text-slate-800" id="live-standing-series">
-          🚤 ボートレース徳山・徳山クラウン争奪戦（G1）
+          🚤 ボートレース徳山・徳山クラウン争奪戦開設７３周年記念競走（G1）
         </div>
-        <span id="live-border-badge" class="px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 text-xs font-black shadow-sm">
-          ✨ 準優勝戦（ベスト18）圏内！
+        <span id="live-border-badge" class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 border border-sky-300 text-xs font-black">
+          💪 ベスト18へ追い上げ中！
         </span>
       </div>
 
@@ -340,8 +343,8 @@
         <div class="rounded-3xl bg-white border-2 border-amber-300 p-4 text-center shadow-sm flex flex-col justify-center">
           <div class="text-xs font-black text-amber-800">いまの<ruby>順位<rt>じゅんい</rt></ruby></div>
           <div class="mt-1 flex items-baseline justify-center gap-1">
-            <span id="live-rank-crown" class="text-2xl sm:text-3xl">👑</span>
-            <span id="live-rank-num" class="font-num text-4xl sm:text-5xl font-black text-rose-600">5</span>
+            <span id="live-rank-crown" class="text-2xl sm:text-3xl">🚤</span>
+            <span id="live-rank-num" class="font-num text-4xl sm:text-5xl font-black text-rose-600">--</span>
             <span class="text-base sm:text-lg font-black text-slate-800">位</span>
           </div>
           <div id="live-rank-total" class="text-[11px] sm:text-xs font-extrabold text-slate-500 mt-1">52人中（上位18人が準優勝戦へ！）</div>
@@ -351,20 +354,20 @@
         <div class="rounded-3xl bg-white border-2 border-sky-300 p-4 text-center shadow-sm flex flex-col justify-center">
           <div class="text-xs font-black text-sky-800">いまの<ruby>得点率<rt>とくてんりつ</rt></ruby> <span class="text-[10px] text-sky-600">(1走の平均点)</span></div>
           <div class="mt-1 flex items-baseline justify-center gap-1">
-            <span id="live-point-rate" class="font-num text-4xl sm:text-5xl font-black text-sky-600">6.83</span>
+            <span id="live-point-rate" class="font-num text-4xl sm:text-5xl font-black text-sky-600">--.--</span>
           </div>
-          <div id="live-points-detail" class="text-[11px] sm:text-xs font-extrabold text-slate-600 mt-1">合計 41点（減点 0）</div>
+          <div id="live-points-detail" class="text-[11px] sm:text-xs font-extrabold text-slate-600 mt-1">合計 -点（減点 0）</div>
         </div>
       </div>
 
       <!-- 準優勝戦（ベスト18）までの達成プログレスバー -->
       <div class="rounded-2xl bg-white/90 border-2 border-rose-200/80 px-4 py-3 space-y-1.5">
-        <div class="flex items-center justify-between text-xs font-black">
+        <div class="flex items-center justify-between text-xs font-black gap-2">
           <span class="text-slate-700">🎯 準優勝戦（18位以内）ゴールゲージ</span>
-          <span id="live-gauge-label" class="text-rose-600">ばっちり圏内キープ中！</span>
+          <span id="live-gauge-label" class="text-rose-600 text-right">まだまだこれから！</span>
         </div>
         <div class="w-full h-3.5 rounded-full bg-rose-100 border border-rose-200 overflow-hidden p-0.5">
-          <div id="live-gauge-bar" class="h-full rounded-full bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 transition-all duration-700" style="width: 90%"></div>
+          <div id="live-gauge-bar" class="h-full rounded-full bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 transition-all duration-700" style="width: 30%"></div>
         </div>
       </div>
 
@@ -375,30 +378,30 @@
           <div id="live-series-record" class="inline-flex flex-wrap items-center gap-1"></div>
         </div>
         <div id="live-cheer-comment" class="text-xs font-black text-rose-700">
-          🔥 18位ボーダー（5.83）をクリア中！このまま決勝めざそう！
+          📢 「さいしんに更新」で最新の得点率と順位をチェックできるよ！
         </div>
       </div>
     </section>
 
-    <!-- ① 前回（当日）のレース結果 & 最近の成績 -->
+    <!-- ① 本日（前回）のレース予定・結果 & 最近の成績 -->
     <section class="kid-card-amber rounded-[2rem] p-5 sm:p-6 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <span class="text-2xl">🏆</span>
           <h3 class="text-lg sm:text-xl font-black text-slate-900" id="latest-result-heading">
-            <ruby>前回<rt>ぜんかい</rt></ruby>のレース<ruby>結果<rt>けっか</rt></ruby>
+            <ruby>本日<rt>ほんじつ</rt></ruby>のレース<ruby>予定<rt>よてい</rt></ruby>・<ruby>結果<rt>けっか</rt></ruby>
           </h3>
         </div>
         <span id="latest-race-date-badge" class="px-3.5 py-1 rounded-full bg-amber-400 text-slate-900 text-xs sm:text-sm font-black shadow-sm">
-          2026/11/19（最終日）びわこ G1
+          2026/12/03（初日）徳山 G1
         </span>
       </div>
 
       <!-- 大会名サブヘッダー -->
       <div class="rounded-2xl bg-white border-2 border-amber-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
         <div>
-          <div class="text-xs text-amber-700 font-extrabold">走った<ruby>大会<rt>たいかい</rt></ruby></div>
-          <div id="latest-series-title" class="text-sm sm:text-base font-black text-slate-900 mt-0.5">開設７４周年記念 びわこ大賞（G1）</div>
+          <div class="text-xs text-amber-700 font-extrabold">出場中の<ruby>大会<rt>たいかい</rt></ruby></div>
+          <div id="latest-series-title" class="text-sm sm:text-base font-black text-slate-900 mt-0.5">徳山クラウン争奪戦開設７３周年記念競走（G1）</div>
         </div>
         <div class="bg-amber-50 px-3 py-1.5 rounded-xl border border-amber-200">
           <div class="text-[11px] text-amber-800 font-bold mb-1">この大会のぜんぶの着順</div>
@@ -406,7 +409,7 @@
         </div>
       </div>
 
-      <!-- 前回（当日）出走レース詳細カード一覧 -->
+      <!-- 本日（前回）出走レース詳細カード一覧 -->
       <div id="latest-races-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <!-- JSで動的描画 -->
       </div>
@@ -436,7 +439,7 @@
           </h3>
         </div>
         <span id="schedule-count-badge" class="px-3.5 py-1 rounded-full bg-emerald-500 text-white text-xs sm:text-sm font-black shadow-sm">
-          4つの大会がきまってるよ！
+          6つの大会がきまってるよ！
         </span>
       </div>
 
@@ -455,7 +458,7 @@
           </h3>
         </div>
         <span id="season-period-text" class="text-xs text-sky-700 font-extrabold bg-sky-100 px-3 py-1 rounded-full">
-          集計: 2025/11/01〜2026/04/30
+          集計: 2025/11/01 - 2026/04/30
         </span>
       </div>
 
@@ -497,8 +500,13 @@
       </div>
 
       <p class="text-xs text-slate-600 font-medium leading-relaxed">
-        BOAT RACE オフィシャルウェブサイト（<code class="text-sky-600 font-bold">boatrace.jp</code>）から、関浩哉選手の最新レース結果や出場予定を自動取得します。
+        BOAT RACE オフィシャルウェブサイト（<code class="text-sky-600 font-bold">boatrace.jp</code>）から、関浩哉選手の最新レース結果・得点率・出場予定を自動取得します。
       </p>
+
+      <!-- 通信ステータスサマリー -->
+      <div id="settings-sync-summary" class="rounded-xl bg-sky-50 border border-sky-200 px-3.5 py-2.5 text-xs font-bold text-sky-900">
+        現在のデータ元：公式保存データ（確認前）
+      </div>
 
       <!-- 対象レーサー登録番号（デフォルト: 4851 関浩哉） -->
       <div class="space-y-1.5">
@@ -514,8 +522,8 @@
       <!-- カスタムCORSプロキシ設定 -->
       <div class="space-y-1.5">
         <label for="input-proxy" class="block text-xs font-extrabold text-slate-700">優先CORSプロキシURL（任意）</label>
-        <input id="input-proxy" type="url" placeholder="例: https://api.allorigins.win/raw?url=" class="w-full rounded-xl bg-sky-50 border-2 border-sky-200 px-3.5 py-2 text-base text-slate-800 focus:outline-none focus:border-sky-500" />
-        <p class="text-[11px] text-slate-500">空欄の場合は公開プロキシを自動で順番に試します。</p>
+        <input id="input-proxy" type="url" placeholder="例: https://corsproxy.io/?url=" class="w-full rounded-xl bg-sky-50 border-2 border-sky-200 px-3.5 py-2 text-base text-slate-800 focus:outline-none focus:border-sky-500" />
+        <p class="text-[11px] text-slate-500">空欄の場合は複数の公開プロキシを自動で順番に試します。</p>
       </div>
 
       <!-- 通信・パースログ -->
@@ -524,7 +532,7 @@
           <span class="text-xs font-extrabold text-slate-700">WEBデータ取得ログ</span>
           <button onclick="clearLogs()" class="text-[11px] text-sky-600 hover:underline font-bold cursor-pointer">クリア</button>
         </div>
-        <div id="fetch-log-box" class="rounded-2xl bg-slate-900 p-3 h-32 overflow-y-auto font-mono text-[11px] text-emerald-300 space-y-1">
+        <div id="fetch-log-box" class="rounded-2xl bg-slate-900 p-3 h-36 overflow-y-auto font-mono text-[11px] text-emerald-300 space-y-1">
           <div>[INFO] ページじゅんび完了！</div>
         </div>
       </div>
@@ -542,8 +550,8 @@
 
   <script>
     /**
-     * ボートレーサー 関浩哉（4851）公式データベース（フォールバック兼初期表示用最新データ）
-     * ※ 2026/12/03 徳山G1 初日時点の公式出走表データ反映済み
+     * ボートレーサー 関浩哉（4851）公式データベース
+     * 2026/12/03 15:39 JST時点の公式データ（徳山G1初日 1R・7R結果確定、得点率一覧反映済み）
      */
     const DEMO_LIVE_STANDING = {
       status: 'ready',
@@ -574,21 +582,21 @@
       todayStatus: {
         hasRaceToday: true,
         headline: 'ボートレース徳山 G1 出場中！',
-        subtext: 'きょうは 1R(4号艇・10:42) と 7R(3号艇・13:40) に出場！'
+        subtext: 'きょう（初日）のレース：1R(6着・ST .07) / 7R(4着)！あした2日目も応援しよう！'
       },
       liveStanding: {
-        status: 'waiting',
+        status: 'ready',
         venue: '徳山',
         grade: 'G1',
         seriesTitle: '徳山クラウン争奪戦開設７３周年記念競走',
-        updatedAtLabel: '初日 集計まち（レース終了後に更新）',
-        rank: null,
+        updatedAtLabel: '初日 7R終了時点（速報）',
+        rank: 26,
         totalRacers: 52,
-        pointRate: null,
-        totalPoints: 0,
+        pointRate: '2.50',
+        totalPoints: 5,
         deduction: 0,
-        border18Rate: '',
-        seriesRecord: ''
+        border18Rate: '4.00',
+        seriesRecord: '６４'
       },
       latestResult: {
         dateLabel: '2026/12/03（初日）徳山 G1',
@@ -597,33 +605,33 @@
         raceDateParam: '20261203',
         grade: 'G1',
         seriesTitle: '徳山クラウン争奪戦開設７３周年記念競走',
-        seriesRecord: '',
+        seriesRecord: '６４',
         races: [
           {
-            isPending: true,
+            isPending: false,
             raceNo: '1R',
             raceName: '予選',
             boat: 4,
             course: 4,
             deadline: '10:42',
-            rank: '出走前',
+            rank: '6着',
             kimarite: '',
-            st: '-',
+            st: '.07',
             time: '',
-            note: '初日の第1戦！4号艇（あお）から豪快なスタートに期待しよう！'
+            note: 'スタートは超はやい .07！4号艇から思いきりせめたよ！'
           },
           {
-            isPending: true,
+            isPending: false,
             raceNo: '7R',
             raceName: '予選',
             boat: 3,
             course: 3,
             deadline: '13:40',
-            rank: '出走前',
+            rank: '4着',
             kimarite: '',
             st: '-',
             time: '',
-            note: '初日の第2戦！3号艇（あか）からまくり・まくり差しをねらうよ！'
+            note: '3号艇から粘り強く走って4着！あしたの2日目から1着めざして巻き返そう！'
           }
         ]
       },
@@ -659,6 +667,16 @@
           timeSlot: 'モーニング',
           grade: 'G1',
           title: '徳山クラウン争奪戦開設７３周年記念競走',
+          isAdditional: false
+        },
+        {
+          startDate: '2026/12/15',
+          endDate: '2026/12/20',
+          venue: '大村',
+          venueCode: '24',
+          timeSlot: 'ナイター',
+          grade: 'SG',
+          title: '第４１回グランプリ／グランプリシリーズ',
           isAdditional: false
         },
         {
@@ -714,25 +732,58 @@
         abilityIndex: '75'
       },
       courseStats: [
-        { course: 1, entryRate: '19.6%', trioRate: 95.2, avgSt: '0.13' },
-        { course: 2, entryRate: '16.8%', trioRate: 66.7, avgSt: '0.15' },
-        { course: 3, entryRate: '18.7%', trioRate: 70.0, avgSt: '0.14' },
-        { course: 4, entryRate: '14.0%', trioRate: 66.7, avgSt: '0.12' },
-        { course: 5, entryRate: '12.1%', trioRate: 69.2, avgSt: '0.10' },
-        { course: 6, entryRate: '18.7%', trioRate: 30.0, avgSt: '0.13' }
+        { course: 1, trioRate: 95.2, avgSt: '0.13' },
+        { course: 2, trioRate: 66.7, avgSt: '0.15' },
+        { course: 3, trioRate: 70.0, avgSt: '0.14' },
+        { course: 4, trioRate: 66.7, avgSt: '0.12' },
+        { course: 5, trioRate: 69.2, avgSt: '0.10' },
+        { course: 6, trioRate: 30.0, avgSt: '0.13' }
       ]
     };
 
-    // アプリ状態管理
-    let appState = {
+    // 状態管理（iPad・iframe環境でも安全に動作するようlocalStorageと連携）
+    const STORAGE_KEY = 'seki_4851_kids_prefs_v2';
+    const appState = {
       toban: '4851',
       customProxy: '',
       cheerCount: 0,
       demoLiveMode: false,
       isFetching: false,
       data: JSON.parse(JSON.stringify(DEFAULT_SEKI_DATA)),
-      lastSyncSource: '公式データ'
+      lastSyncSource: '公式保存データ（2026/12/03 15:39確認済）'
     };
+
+    // おうえん回数と設定を安全に保存・復元
+    function loadSavedPrefs() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (saved && typeof saved.cheerCount === 'number' && saved.cheerCount >= 0) {
+          appState.cheerCount = saved.cheerCount;
+        }
+        if (saved && /^\d{4}$/.test(saved.toban || '')) {
+          appState.toban = saved.toban;
+        }
+        if (saved && typeof saved.customProxy === 'string') {
+          appState.customProxy = saved.customProxy;
+        }
+      } catch (e) {
+        // ストレージ制限環境ではメモリのみで動作
+      }
+    }
+
+    function savePrefs() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          cheerCount: appState.cheerCount,
+          toban: appState.toban,
+          customProxy: appState.customProxy
+        }));
+      } catch (e) {
+        // ストレージ制限環境では無視
+      }
+    }
 
     // 全国24ボートレース場 場コードマッピング（リプレイURL・得点率URL生成用）
     const VENUE_CODE_MAP = {
@@ -746,16 +797,41 @@
       Object.entries(VENUE_CODE_MAP).map(([name, code]) => [code, name])
     );
 
-    // 日本時間（JST）の本日日付情報を取得
+    // 日本時間（JST）の現在日時情報を取得
     function getTodayJstInfo() {
       const nowJst = new Date(Date.now() + 9 * 60 * 60 * 1000);
       const y = nowJst.getUTCFullYear();
       const m = String(nowJst.getUTCMonth() + 1).padStart(2, '0');
       const d = String(nowJst.getUTCDate()).padStart(2, '0');
+      const hh = nowJst.getUTCHours();
+      const mm = nowJst.getUTCMinutes();
       return {
         slash: `${y}/${m}/${d}`,
-        compact: `${y}${m}${d}`
+        compact: `${y}${m}${d}`,
+        totalMinutes: hh * 60 + mm
       };
+    }
+
+    // 締切予定時刻（例: "13:40"）までの残り時間ラベルを算出（キッズ向けライブ感向上）
+    function getRaceDeadlineBadge(deadlineStr, raceDateParam) {
+      if (!deadlineStr || !/^\d{1,2}:\d{2}$/.test(deadlineStr)) return '';
+      const today = getTodayJstInfo();
+      if (raceDateParam && raceDateParam !== today.compact) return '';
+
+      const [h, m] = deadlineStr.split(':').map(Number);
+      const diffMin = (h * 60 + m) - today.totalMinutes;
+      if (diffMin > 60) {
+        const hrs = Math.floor(diffMin / 60);
+        const rem = diffMin % 60;
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-300 text-[10px] font-black">⏰ あと${hrs}時間${rem > 0 ? rem + '分' : ''}</span>`;
+      }
+      if (diffMin > 5) {
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-200 text-amber-900 border border-amber-400 text-[10px] font-black">🔥 あと${diffMin}分で締切！</span>`;
+      }
+      if (diffMin >= 0) {
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black animate-pulse">🚨 まもなくスタート！</span>`;
+      }
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-[10px] font-black">🏁 結果まち（更新してね！）</span>`;
     }
 
     // 出場予定一覧の中から「本日開催中」の大会を判定
@@ -791,11 +867,23 @@
         .replace(/'/g, '&#39;');
     }
 
+    // 場名から2桁の場コードを解決
     function resolveVenueCode(venueName, fallbackCode = '') {
       if (fallbackCode) return String(fallbackCode).padStart(2, '0');
       if (!venueName) return '';
       const cleaned = venueName.replace('ボートレース', '').trim();
       return VENUE_CODE_MAP[cleaned] || '';
+    }
+
+    // DOMParserで作った未接続DOMから安全にテキスト抽出（iPadOS SafariのinnerText不具合対策）
+    function getCleanText(el) {
+      if (!el) return '';
+      if (el.tagName === 'BODY' || el.nodeType === 9) {
+        const clone = el.cloneNode(true);
+        clone.querySelectorAll('script, style, noscript').forEach(node => node.remove());
+        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+      return (el.textContent || '').replace(/\s+/g, ' ').trim();
     }
 
     // 出場中表示のプレビュー切替
@@ -806,93 +894,6 @@
         showToast('👀 得点率ボードの「見本表示」をONにしたよ！', 'info');
       } else {
         showToast('📘 ほんばんの最新表示にもどしたよ！', 'success');
-      }
-    }
-
-    // ローカルストレージから安全に状態と応援カウントを復元（v2からの自動移行対応）
-    function loadSavedState() {
-      try {
-        const savedV3 = localStorage.getItem('seki_hiroya_kids_v3');
-        if (savedV3) {
-          const parsed = JSON.parse(savedV3);
-          if (parsed.toban) appState.toban = parsed.toban;
-          if (parsed.customProxy) appState.customProxy = parsed.customProxy;
-          if (typeof parsed.cheerCount === 'number') appState.cheerCount = parsed.cheerCount;
-          if (parsed.data) {
-            appState.data = {
-              ...JSON.parse(JSON.stringify(DEFAULT_SEKI_DATA)),
-              ...parsed.data,
-              profile: { ...DEFAULT_SEKI_DATA.profile, ...(parsed.data.profile || {}) },
-              todayStatus: { ...DEFAULT_SEKI_DATA.todayStatus, ...(parsed.data.todayStatus || {}) },
-              liveStanding: { ...DEFAULT_SEKI_DATA.liveStanding, ...(parsed.data.liveStanding || {}) },
-              latestResult: { ...DEFAULT_SEKI_DATA.latestResult, ...(parsed.data.latestResult || {}) },
-              seasonStats: { ...DEFAULT_SEKI_DATA.seasonStats, ...(parsed.data.seasonStats || {}) }
-            };
-          }
-        } else {
-          // 旧バージョン（v2）から応援回数と設定だけ引き継ぎ、レースデータは最新デフォルトを適用
-          const savedV2 = localStorage.getItem('seki_hiroya_kids_v2');
-          if (savedV2) {
-            const oldParsed = JSON.parse(savedV2);
-            if (oldParsed.toban) appState.toban = oldParsed.toban;
-            if (oldParsed.customProxy) appState.customProxy = oldParsed.customProxy;
-            if (typeof oldParsed.cheerCount === 'number') appState.cheerCount = oldParsed.cheerCount;
-          }
-        }
-
-        // 日付が変わっていた場合、過去のキャッシュを「本日の出走」と誤認しないよう整合性を自動調整
-        const today = getTodayJstInfo();
-        const activeSch = findActiveSchedule(appState.data.upcomingSchedules, today.slash);
-        if (activeSch) {
-          const dayLabel = getSeriesDayLabel(activeSch.startDate, activeSch.endDate, today.slash);
-          appState.data.todayStatus.hasRaceToday = true;
-          if (appState.data.latestResult.raceDateParam !== today.compact) {
-            appState.data.todayStatus.headline = `ボートレース${activeSch.venue} ${activeSch.grade} 出場中！`;
-            appState.data.todayStatus.subtext = `${dayLabel}のレース情報をWEBから取得中だよ！`;
-            appState.data.latestResult = {
-              ...appState.data.latestResult,
-              dateLabel: `${today.slash}（${dayLabel}）${activeSch.venue} ${activeSch.grade}`,
-              venue: activeSch.venue,
-              venueCode: resolveVenueCode(activeSch.venue, activeSch.venueCode),
-              raceDateParam: today.compact,
-              grade: activeSch.grade,
-              seriesTitle: activeSch.title,
-              races: []
-            };
-            appState.data.liveStanding = {
-              status: 'waiting',
-              venue: activeSch.venue,
-              grade: activeSch.grade,
-              seriesTitle: activeSch.title,
-              updatedAtLabel: `${dayLabel} 最新データを取得中...`,
-              rank: null,
-              totalRacers: 52,
-              pointRate: null,
-              totalPoints: 0,
-              deduction: 0,
-              border18Rate: '',
-              seriesRecord: ''
-            };
-          }
-        }
-
-        document.getElementById('input-toban').value = appState.toban;
-        document.getElementById('input-proxy').value = appState.customProxy;
-      } catch (e) {
-        console.warn('キャッシュ読み込みエラー:', e);
-      }
-    }
-
-    function saveStateToStorage() {
-      try {
-        localStorage.setItem('seki_hiroya_kids_v3', JSON.stringify({
-          toban: appState.toban,
-          customProxy: appState.customProxy,
-          cheerCount: appState.cheerCount,
-          data: appState.data
-        }));
-      } catch (e) {
-        console.warn('キャッシュ保存エラー:', e);
       }
     }
 
@@ -908,10 +909,9 @@
 
     function sendCheer(event) {
       appState.cheerCount += 1;
-      saveStateToStorage();
+      savePrefs();
       document.getElementById('cheer-count-badge').textContent = `${appState.cheerCount}回`;
 
-      // ランダム応援メッセージ表示
       const box = document.getElementById('cheer-speech-box');
       const msg = CHEER_MESSAGES[appState.cheerCount % CHEER_MESSAGES.length];
       box.textContent = msg;
@@ -922,7 +922,7 @@
         box.classList.add('hidden');
       }, 3200);
 
-      // ボタン位置から星やハートを飛ばす
+      // ボタン位置から星やボートを飛ばす
       const rect = event.currentTarget.getBoundingClientRect();
       const originX = rect.left + rect.width / 2;
       const originY = rect.top + rect.height / 2;
@@ -943,13 +943,19 @@
       }
     }
 
-    // ログ出力
+    // 通信ログ出力
     function appendLog(msg, type = 'INFO') {
       const logBox = document.getElementById('fetch-log-box');
       if (!logBox) return;
       const now = new Date().toLocaleTimeString('ja-JP');
       const line = document.createElement('div');
-      const color = type === 'ERROR' ? 'text-rose-400' : type === 'SUCCESS' ? 'text-emerald-300' : type === 'WARN' ? 'text-amber-300' : 'text-sky-300';
+      const color = type === 'ERROR'
+        ? 'text-rose-400'
+        : type === 'SUCCESS'
+          ? 'text-emerald-300'
+          : type === 'WARN'
+            ? 'text-amber-300'
+            : 'text-sky-300';
       line.className = color;
       line.textContent = `[${now}] [${type}] ${msg}`;
       logBox.appendChild(line);
@@ -964,6 +970,7 @@
     // トースト通知（alert()不使用）
     function showToast(message, variant = 'info') {
       const container = document.getElementById('toast-container');
+      if (!container) return;
       const toast = document.createElement('div');
       const styles = {
         success: 'bg-emerald-500 border-emerald-700 text-white',
@@ -1041,11 +1048,10 @@
       return `<span class="px-2.5 py-0.5 rounded-full bg-sky-500 text-white text-[11px] font-black">一般戦</span>`;
     }
 
-    // 節間成績（例: "２１５ ２５６ ５ [１]"）をこどもに楽しい着順バッジ列へ変換
+    // 節間成績（例: "２１５ ２５６ ５ [１]"）をこどもに分かりやすい着順バッジ列へ変換
     function formatRecordText(recordStr) {
       if (!recordStr) return '<span class="text-xs font-bold text-slate-500">-</span>';
-      // 全角英数字を半角へ正規化しつつ1文字ずつ解析
-      const normalized = String(recordStr).replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0));
+      const normalized = toHalfWidthDigits(recordStr);
       let html = '';
       let inFinalBracket = false;
 
@@ -1065,23 +1071,22 @@
           html += `<span class="w-1.5 inline-block"></span>`;
           continue;
         }
+
         if (ch === '1') {
           html += `<span class="font-num inline-flex items-center justify-center w-6 h-6 rounded-lg bg-gradient-to-b from-amber-300 to-amber-500 text-slate-950 border border-amber-600 text-xs font-black shadow-sm" title="1着！">1</span>`;
         } else if (ch === '2') {
-// ... existing code ... -->
+          html += `<span class="font-num inline-flex items-center justify-center w-6 h-6 rounded-lg bg-sky-500 text-white border border-sky-600 text-xs font-black" title="2着">2</span>`;
+        } else if (ch === '3') {
+          html += `<span class="font-num inline-flex items-center justify-center w-6 h-6 rounded-lg bg-emerald-500 text-white border border-emerald-600 text-xs font-black" title="3着">3</span>`;
+        } else if (ch === '4' || ch === '5' || ch === '6') {
+          html += `<span class="font-num inline-flex items-center justify-center w-6 h-6 rounded-lg bg-slate-200 text-slate-700 border border-slate-300 text-xs font-black" title="${ch}着">${ch}</span>`;
+        } else {
+          html += `<span class="inline-flex items-center justify-center min-w-[1.5rem] h-6 px-1 rounded-lg bg-rose-100 text-rose-700 border border-rose-300 text-[11px] font-black">${escapeHtml(ch)}</span>`;
+        }
+      }
+
       if (inFinalBracket) html += `</span>`;
       return `<span class="inline-flex flex-wrap items-center gap-0.5">${html}</span>`;
-    }
-
-    // DOMParserで作った未接続DOMから安全にテキスト抽出（iPadOS SafariのinnerText不具合対策）
-    function getCleanText(el) {
-      if (!el) return '';
-      if (el.tagName === 'BODY' || el.nodeType === 9) {
-        const clone = el.cloneNode(true);
-        clone.querySelectorAll('script, style, noscript').forEach(node => node.remove());
-        return (clone.textContent || '').replace(/\s+/g, ' ').trim();
-      }
-      return (el.textContent || '').replace(/\s+/g, ' ').trim();
     }
 
     // 開催開始日・終了日までのワクワクカウントダウンバッジ生成（JST基準）
@@ -1119,6 +1124,12 @@
       const d = appState.data;
       const p = d.profile || DEFAULT_SEKI_DATA.profile;
       const todaySlash = getTodayJstInfo().slash;
+
+      // 設定モーダルの同期サマリー更新
+      const summaryEl = document.getElementById('settings-sync-summary');
+      if (summaryEl) {
+        summaryEl.textContent = `現在のデータ元：${appState.lastSyncSource}（登録番号 ${appState.toban}）`;
+      }
 
       // プロフィール & おうえん回数の同期
       const gradeLabel = p.grade === 'A1級' ? 'A1級（トップクラス！）' : (p.grade || 'A1級');
@@ -1210,27 +1221,31 @@
               : '📣 1着をとって順位を一気に上げよう！';
           }
         } else {
-          // 初日レース開始前など、BOAT RACE公式に得点率データがまだ出ていないときの正確な表示
-          document.getElementById('live-rank-crown').textContent = '🏁';
+          const hasAnyRecord = Boolean(ls.seriesRecord && ls.seriesRecord.trim());
+          document.getElementById('live-rank-crown').textContent = hasAnyRecord ? '🚤' : '🏁';
           document.getElementById('live-rank-num').textContent = '--';
-          document.getElementById('live-rank-total').textContent = 'レース終了後に順位が出るよ！';
+          document.getElementById('live-rank-total').textContent = '公式の得点率発表まちだよ！';
           document.getElementById('live-point-rate').textContent = '--.--';
-          document.getElementById('live-points-detail').textContent = 'まだ公式の得点率が出そろっていません';
-          document.getElementById('live-series-record').innerHTML = ls.seriesRecord
+          document.getElementById('live-points-detail').textContent = hasAnyRecord
+            ? '初日の全レース終了後に公式発表されるよ'
+            : 'まだ公式の得点率が出そろっていません';
+          document.getElementById('live-series-record').innerHTML = hasAnyRecord
             ? formatRecordText(ls.seriesRecord)
             : '<span class="text-xs font-black text-amber-700">これからスタート！</span>';
 
-          gaugeBar.style.width = '6%';
-          gaugeLabel.textContent = 'いよいよスタート！1着めざしてがんばろう！';
+          gaugeBar.style.width = hasAnyRecord ? '14%' : '8%';
+          gaugeLabel.textContent = hasAnyRecord
+            ? '大会は始まったばかり！つぎのレースで巻き返そう！'
+            : 'いよいよスタート！1着めざしてがんばろう！';
           borderBadge.className = 'px-3 py-1 rounded-full bg-sky-100 text-sky-800 border border-sky-300 text-xs font-black';
-          borderBadge.textContent = '⏳ 得点率 集計まち';
-          cheerComment.textContent = '📢 初日のレースが終わって公式発表が出たら、「さいしんに更新」で順位と得点率が表示されるよ！';
+          borderBadge.textContent = '⏳ 公式得点率 集計まち';
+          cheerComment.textContent = '📢 徳山G1の得点率一覧が公式発表されたら、「さいしんに更新」で最新順位になるよ！';
         }
       } else {
         liveSection.classList.add('hidden');
       }
 
-      // ① 前回（当日）のレース結果
+      // ① 本日（前回）のレース結果
       const lr = d.latestResult;
       document.getElementById('latest-result-heading').innerHTML = isRealLive
         ? '<ruby>本日<rt>ほんじつ</rt></ruby>のレース<ruby>予定<rt>よてい</rt></ruby>・<ruby>結果<rt>けっか</rt></ruby>'
@@ -1250,10 +1265,12 @@
           const isTop3 = !isPending && (isFirst || String(race.rank).includes('2') || String(race.rank).includes('3'));
 
           const cardStyle = isPending
-            ? 'bg-gradient-to-br from-sky-50 via-blue-50 to-white border-sky-400 shadow-sm'
+            ? 'bg-gradient-to-br from-sky-50 via-blue-50 to-white border-sky-400 shadow-md ring-2 ring-sky-200/70'
             : isFirst
               ? 'bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50 border-amber-400 shadow-md'
               : 'bg-white border-amber-200';
+
+          const deadlineBadge = isPending ? getRaceDeadlineBadge(race.deadline, lr.raceDateParam) : '';
 
           const rankBadge = isPending
             ? `<div class="inline-flex items-center gap-1 px-3 py-1 rounded-2xl bg-sky-500 text-white text-xs sm:text-sm font-black shadow-sm"><span>⏰</span><span>これから走るよ！</span></div>`
@@ -1263,7 +1280,6 @@
                 ? `<div class="inline-flex items-center gap-1 px-3 py-1 rounded-2xl bg-sky-500 text-white text-base font-black"><span>🏅</span><span>${escapeHtml(race.rank)}</span></div>`
                 : `<div class="inline-flex items-center px-3 py-1 rounded-2xl bg-slate-200 text-slate-800 text-sm font-black">${escapeHtml(race.rank)}</div>`;
 
-          // BOATCAST 公式レースリプレイURL（開催場コードを自動付与）
           const replayUrl = venueCode
             ? `https://race.boatcast.jp/replay?jo=${venueCode}`
             : `https://race.boatcast.jp/`;
@@ -1286,11 +1302,11 @@
 
           return `
             <div class="rounded-3xl border-2 ${cardStyle} p-4 flex flex-col justify-between gap-3">
-              <div class="flex items-center justify-between gap-2">
+              <div class="flex items-start justify-between gap-2">
                 <div class="flex items-center gap-3">
                   ${getBoatBadgeHtml(race.boat)}
                   <div>
-                    <div class="flex items-center gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
                       <span class="font-num text-lg font-black text-slate-900">${escapeHtml(race.raceNo)}</span>
                       <span class="text-xs font-extrabold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-lg">${escapeHtml(race.raceName || '')}</span>
                     </div>
@@ -1299,9 +1315,10 @@
                     </div>
                   </div>
                 </div>
-                <div class="text-right">
+                <div class="text-right flex flex-col items-end gap-1">
                   ${rankBadge}
-                  <div class="text-xs font-black text-orange-700 mt-1">${!isPending && race.kimarite ? `わざ：${escapeHtml(race.kimarite)}` : ''}</div>
+                  ${deadlineBadge}
+                  ${!isPending && race.kimarite ? `<div class="text-xs font-black text-orange-700">わざ：${escapeHtml(race.kimarite)}</div>` : ''}
                 </div>
               </div>
 
@@ -1309,7 +1326,6 @@
                 ${escapeHtml(race.note || (isPending ? 'がんばれせき選手！応援しよう！' : `タイム: ${race.time || '-'}`))}
               </div>
 
-              <!-- 大きく押しやすいリプレイ・ライブ動画ボタン -->
               ${actionBtnHtml}
             </div>
           `;
@@ -1445,7 +1461,7 @@
       }).join('');
     }
 
-    // HTML解析パーサー（boatrace.jp のプロフィール＆出場予定HTMLを画像alt/class含めて完全パース）
+    // HTML解析ユーティリティ（boatrace.jpの画像alt/src・クラス名から場名・グレード・時間帯を抽出）
     function extractVenueFromRow(tr) {
       const imgs = tr.querySelectorAll('img');
       for (const img of imgs) {
@@ -1481,6 +1497,7 @@
       return { grade, timeSlot };
     }
 
+    // 選手プロフィール＆出場予定ページ（profile）HTMLパーサー
     function parseBoatraceProfileHtml(htmlText) {
       const parser = new DOMParser();
       const doc = parser.parseFromString(htmlText, 'text/html');
@@ -1496,14 +1513,15 @@
         todayVenue: '',
         todayJcd: '',
         todayHd: '',
+        todayTitle: '',
+        todayGrade: '',
         todayRaces: [],
         upcomingSchedules: []
       };
 
-      // 選手名・級別・支部・登録期の抽出
       const nameEl = doc.querySelector('.racer_name, h2');
       if (nameEl) {
-        const rawName = getCleanText(nameEl).replace(/（.*?）/g, '').trim();
+        const rawName = getCleanText(nameEl).replace(/（.*?）|\(.*?\)/g, '').trim();
         if (rawName && rawName.length <= 15) parsed.name = rawName;
       }
       const gradeMatch = bodyText.match(/級別\s*([AB][12]級)/);
@@ -1513,34 +1531,58 @@
       const termMatch = bodyText.match(/登録期\s*(\d+期)/);
       if (termMatch) parsed.term = termMatch[1];
 
-      // 本日出走予定の判定と開催場・日付・レース番号抽出
+      // 本日出走予定テーブル行の解析
       if (bodyText.includes('※ 出走の予定はありません')) {
         parsed.hasRaceToday = false;
       } else if (bodyText.includes('本日出走予定')) {
-        parsed.hasRaceToday = true;
-        const raceLinks = Array.from(doc.querySelectorAll('a[href*="jcd="]'));
-        for (const a of raceLinks) {
-          const href = a.getAttribute('href') || '';
-          const jcdMatch = href.match(/jcd=(\d{2})/);
-          const hdMatch = href.match(/hd=(\d{8})/);
-          const rnoMatch = href.match(/rno=(\d{1,2})/);
-          if (jcdMatch) {
-            if (!parsed.todayJcd) parsed.todayJcd = jcdMatch[1];
-            if (!parsed.todayVenue && CODE_TO_VENUE_MAP[jcdMatch[1]]) {
-              parsed.todayVenue = CODE_TO_VENUE_MAP[jcdMatch[1]];
+        const rows = doc.querySelectorAll('table tr');
+        rows.forEach(tr => {
+          const text = getCleanText(tr);
+          const singleDateMatch = text.match(/(\d{4}\/\d{2}\/\d{2})/);
+          const isRange = /(\d{4}\/\d{2}\/\d{2})\s*[～〜-]\s*(\d{4}\/\d{2}\/\d{2})/.test(text);
+          if (singleDateMatch && !isRange && tr.querySelector('a[href*="jcd="]')) {
+            parsed.hasRaceToday = true;
+            parsed.todayHd = singleDateMatch[1].replace(/\//g, '');
+            const venue = extractVenueFromRow(tr);
+            if (venue) parsed.todayVenue = venue;
+
+            const tds = Array.from(tr.querySelectorAll('td'));
+            let title = '';
+            for (const td of tds) {
+              const t = getCleanText(td);
+              if (t && !/\d{4}\/\d{2}\/\d{2}/.test(t) && t !== venue && !/^\d{1,2}R$/.test(t) && t.length > title.length) {
+                title = t;
+              }
             }
-            if (hdMatch && !parsed.todayHd) parsed.todayHd = hdMatch[1];
-            if (rnoMatch) {
-              const rNoStr = `${rnoMatch[1]}R`;
-              if (!parsed.todayRaces.some(r => r.raceNo === rNoStr)) {
-                parsed.todayRaces.push({ rno: Number(rnoMatch[1]), raceNo: rNoStr });
+            if (title) parsed.todayTitle = title;
+            const { grade } = extractGradeAndSlotFromRow(tr, title);
+            if (grade) parsed.todayGrade = grade;
+
+            const raceLinks = Array.from(tr.querySelectorAll('a[href*="jcd="]'));
+            for (const a of raceLinks) {
+              const href = a.getAttribute('href') || '';
+              const jcdMatch = href.match(/jcd=(\d{2})/);
+              const hdMatch = href.match(/hd=(\d{8})/);
+              const rnoMatch = href.match(/rno=(\d{1,2})/);
+              if (jcdMatch) {
+                if (!parsed.todayJcd) parsed.todayJcd = jcdMatch[1];
+                if (!parsed.todayVenue && CODE_TO_VENUE_MAP[jcdMatch[1]]) {
+                  parsed.todayVenue = CODE_TO_VENUE_MAP[jcdMatch[1]];
+                }
+                if (hdMatch) parsed.todayHd = hdMatch[1];
+                if (rnoMatch) {
+                  const rNoStr = `${rnoMatch[1]}R`;
+                  if (!parsed.todayRaces.some(r => r.raceNo === rNoStr)) {
+                    parsed.todayRaces.push({ rno: Number(rnoMatch[1]), raceNo: rNoStr });
+                  }
+                }
               }
             }
           }
-        }
+        });
       }
 
-      // 出場予定テーブル行の解析（img[alt]・img[src]対応）
+      // 出場予定テーブル行の解析
       const schedules = [];
       const rows = doc.querySelectorAll('table tr');
       rows.forEach(tr => {
@@ -1581,6 +1623,7 @@
       return parsed;
     }
 
+    // 過去3節成績ページ（back3）HTMLパーサー
     function parseBoatraceBack3Html(htmlText) {
       const parser = new DOMParser();
       const doc = parser.parseFromString(htmlText, 'text/html');
@@ -1629,7 +1672,7 @@
       const trioMatch = bodyText.match(/3連対率\s*(\d+\.\d{1,2}%?)/);
       if (trioMatch) result.trioRate = trioMatch[1].endsWith('%') ? trioMatch[1] : `${trioMatch[1]}%`;
 
-      const stMatch = bodyText.match(/平均ST\s*(\d?\.\d{2})/);
+      const stMatch = bodyText.match(/(?:平均スタートタイミング|平均ST)\s*(\d?\.\d{2})/);
       if (stMatch) result.avgSt = stMatch[1].startsWith('.') ? `0${stMatch[1]}` : stMatch[1];
 
       const runsMatch = bodyText.match(/出走回数\s*(\d+)/);
@@ -1641,10 +1684,49 @@
       const winsMatch = bodyText.match(/優勝回数\s*(\d+)/);
       if (winsMatch) result.wins = `${winsMatch[1]}回`;
 
+      const indexMatch = bodyText.match(/能力指数\s*(\d+)/);
+      if (indexMatch) result.abilityIndex = indexMatch[1];
+
       return Object.keys(result).length > 0 ? result : null;
     }
 
-    // レース一覧ページ（raceindex）HTMLパーサー：1R〜12Rから対象選手の出走レース・号艇・締切予定時刻を一括抽出
+    // コース別成績ページ（course）HTMLパーサー
+    function parseBoatraceCourseHtml(htmlText) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(htmlText, 'text/html');
+      const bodyText = toHalfWidthDigits(getCleanText(doc.body));
+      if (!bodyText || !bodyText.includes('コース別3連対率')) return null;
+
+      const trioRates = {};
+      const avgSts = {};
+
+      const trioSection = bodyText.split('コース別3連対率')[1] || '';
+      const trioArea = trioSection.split('コース別平均スタートタイミング')[0] || trioSection;
+      const stSection = bodyText.split('コース別平均スタートタイミング')[1] || '';
+      const stArea = stSection.split('コース別スタート順')[0] || stSection;
+
+      for (let c = 1; c <= 6; c++) {
+        const rateMatch = trioArea.match(new RegExp(`\\b${c}\\s+(\\d{1,3}\\.\\d)%`));
+        if (rateMatch) trioRates[c] = parseFloat(rateMatch[1]);
+
+        const stMatch = stArea.match(new RegExp(`\\b${c}\\s+(\\d?\\.\\d{2})`));
+        if (stMatch) avgSts[c] = stMatch[1].startsWith('.') ? `0${stMatch[1]}` : stMatch[1];
+      }
+
+      const list = [];
+      for (let c = 1; c <= 6; c++) {
+        if (trioRates[c] !== undefined) {
+          list.push({
+            course: c,
+            trioRate: trioRates[c],
+            avgSt: avgSts[c] || '-'
+          });
+        }
+      }
+      return list.length === 6 ? list : null;
+    }
+
+    // レース一覧ページ（raceindex）HTMLパーサー
     function parseBoatraceRaceIndexHtml(htmlText, targetToban, targetName) {
       const parser = new DOMParser();
       const doc = parser.parseFromString(htmlText, 'text/html');
@@ -1660,18 +1742,15 @@
         const rno = Number(rnoMatch[1]);
         if (rno < 1 || rno > 12) return;
 
-        // 対象選手（登録番号リンク or 氏名）がこの行に含まれているか判定
         const links = Array.from(tr.querySelectorAll('a[href*="toban="]'));
         const rowNoSpace = rowText.replace(/\s+/g, '');
         const hasTobanLink = links.some(a => (a.getAttribute('href') || '').includes(`toban=${targetToban}`));
         const hasNameText = normalizedTargetName && rowNoSpace.includes(normalizedTargetName);
         if (!hasTobanLink && !hasNameText) return;
 
-        // 締切予定時刻（例: 10:42）を抽出
         const timeMatch = rowText.match(/\b(\d{1,2}:\d{2})\b/);
         const deadline = timeMatch ? timeMatch[1] : '';
 
-        // 1〜6号艇の枠番を特定
         let boat = 0;
         const tds = Array.from(tr.querySelectorAll('td'));
         let racerSlot = 0;
@@ -1705,6 +1784,47 @@
       return foundRaces;
     }
 
+    // 結果一覧ページ（resultlist）HTMLパーサー（1リクエストで全終了レースの着順・枠番・決まり手を一括補完）
+    function parseBoatraceResultListHtml(htmlText, targetName) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(htmlText, 'text/html');
+      const normalizedTargetName = String(targetName || '').replace(/\s+/g, '');
+      if (!normalizedTargetName) return {};
+
+      const map = {};
+      const tbodies = doc.querySelectorAll('table tbody');
+      tbodies.forEach(tb => {
+        const tbText = toHalfWidthDigits(getCleanText(tb));
+        const rnoMatch = tbText.match(/\b(\d{1,2})R\b/);
+        if (!rnoMatch) return;
+        const raceNo = `${rnoMatch[1]}R`;
+
+        const trs = Array.from(tb.querySelectorAll('tr'));
+        if (trs.length < 2) return;
+        const racerRow = trs.find(tr => getCleanText(tr).replace(/\s+/g, '').includes(normalizedTargetName));
+        if (!racerRow) return;
+
+        const tds = Array.from(racerRow.querySelectorAll('td'));
+        const racerCells = tds.filter(td => /^\s*[1-6]\s+\S+/.test(toHalfWidthDigits(getCleanText(td))));
+        racerCells.forEach((td, idx) => {
+          const clean = toHalfWidthDigits(getCleanText(td));
+          if (clean.replace(/\s+/g, '').includes(normalizedTargetName)) {
+            const boatMatch = clean.match(/^([1-6])/);
+            const boat = boatMatch ? parseInt(boatMatch[1], 10) : 1;
+            const rankNum = idx + 1;
+            const kMatch = tbText.match(/(逃げ|差し|まくり差し|まくり|抜き|恵まれ)/);
+            map[raceNo] = {
+              boat,
+              rank: `${rankNum}着`,
+              kimarite: rankNum === 1 && kMatch ? kMatch[1] : ''
+            };
+          }
+        });
+      });
+
+      return map;
+    }
+
     // 得点率一覧ページ（pointrank）HTMLパーサー
     function parseBoatracePointRankHtml(htmlText, targetToban) {
       const parser = new DOMParser();
@@ -1712,7 +1832,6 @@
       const bodyText = getCleanText(doc.body);
       if (!bodyText) return null;
 
-      // 初日レース前などで「※ データはありません。」となっている場合を明示的に判別
       if (bodyText.includes('データはありません')) {
         return { status: 'waiting' };
       }
@@ -1725,7 +1844,6 @@
       const titleEl = doc.querySelector('h2, .heading2_titleName');
       const seriesTitle = titleEl ? getCleanText(titleEl) : '';
 
-      // 対象選手が含まれるテーブルだけを対象に集計（W開催での二重カウントを防止）
       const tables = Array.from(doc.querySelectorAll('table'));
       for (const table of tables) {
         if (!getCleanText(table).includes(targetToban)) continue;
@@ -1781,7 +1899,7 @@
       return null;
     }
 
-    // 出場当日のレース結果（raceresult）HTMLパーサー（未確定ならnullを返す）
+    // 出場当日のレース結果（raceresult）HTMLパーサー
     function parseBoatraceResultHtml(htmlText, targetToban, rno) {
       const parser = new DOMParser();
       const doc = parser.parseFromString(htmlText, 'text/html');
@@ -1818,7 +1936,6 @@
       const stMatch = normBody.match(stRegex);
       const stVal = stMatch ? stMatch[1] : '-';
 
-      // 決まり手（1着の場合に抽出）
       let kimariteVal = '';
       if (foundRank === '1着') {
         const kMatch = bodyText.match(/決まり手\s*(逃げ|差し|まくり差し|まくり|抜き|恵まれ)/);
@@ -1837,11 +1954,11 @@
         time: foundTime,
         note: foundRank === '1着'
           ? `${foundBoat}号艇から見事1着ゴール！おめでとう！`
-          : `${foundBoat}号艇から力走して${foundRank}ゴール！`
+          : `${foundBoat}号艇から力走して${foundRank}ゴール！つぎのレースも応援しよう！`
       };
     }
 
-    // 出走表（racelist）HTMLパーサー（出走前レースの号艇・レース種別・締切予定時刻を補完）
+    // 出走表（racelist）HTMLパーサー（号艇・締切時刻・さらに「今節成績」から完了済みレース結果も抽出）
     function parseBoatraceRacelistHtml(htmlText, targetToban, rno, fallbackRace = {}) {
       const parser = new DOMParser();
       const doc = parser.parseFromString(htmlText, 'text/html');
@@ -1853,16 +1970,45 @@
       const raceName = raceNameMatch ? raceNameMatch[1] : (fallbackRace.raceName || '予選');
 
       let boat = fallbackRace.boat || 0;
+      const completedInSeries = {};
       const tbodies = doc.querySelectorAll('table tbody');
       tbodies.forEach(tb => {
         if (getCleanText(tb).includes(targetToban)) {
-          const firstTd = tb.querySelector('td');
-          if (firstTd) {
-            const b = parseInt(toHalfWidthDigits(getCleanText(firstTd)), 10);
-            if (b >= 1 && b <= 6) boat = b;
+          const trs = Array.from(tb.querySelectorAll('tr'));
+          if (trs[0]) {
+            const firstTd = trs[0].querySelector('td');
+            if (firstTd) {
+              const b = parseInt(toHalfWidthDigits(getCleanText(firstTd)), 10);
+              if (b >= 1 && b <= 6) boat = b;
+            }
+          }
+          // 4行構成の今節成績（rowspanを持たない今節成績セルのみを抽出して1対1対応させる）
+          if (trs.length >= 4) {
+            const row0SeriesCells = Array.from(trs[0].querySelectorAll('td')).filter(td => !td.hasAttribute('rowspan'));
+            const row1Cells = Array.from(trs[1].querySelectorAll('td'));
+            const row2Cells = Array.from(trs[2].querySelectorAll('td'));
+            const row3Cells = Array.from(trs[3].querySelectorAll('td'));
+
+            row0SeriesCells.forEach((td, idx) => {
+              const rnTxt = toHalfWidthDigits(getCleanText(td));
+              if (/^\d{1,2}R$/.test(rnTxt)) {
+                const courseTxt = row1Cells[idx] ? toHalfWidthDigits(getCleanText(row1Cells[idx])) : '';
+                const stTxt = row2Cells[idx] ? toHalfWidthDigits(getCleanText(row2Cells[idx])) : '';
+                const rankTxt = row3Cells[idx] ? toHalfWidthDigits(getCleanText(row3Cells[idx])) : '';
+                if (/^[1-6転落FL欠妨失]$/.test(rankTxt)) {
+                  completedInSeries[rnTxt] = {
+                    course: parseInt(courseTxt, 10) || 1,
+                    st: stTxt || '-',
+                    rank: /^[1-6]$/.test(rankTxt) ? `${rankTxt}着` : rankTxt,
+                    rawRank: rankTxt
+                  };
+                }
+              }
+            });
           }
         }
       });
+
       if (boat < 1 || boat > 6) {
         const boatRegex = new RegExp(`([1-6])\\s+${targetToban}`);
         const boatMatch = toHalfWidthDigits(bodyText).match(boatRegex);
@@ -1879,53 +2025,81 @@
       }
 
       return {
-        isPending: true,
-        raceNo,
-        raceName,
-        boat,
-        course: boat,
-        deadline,
-        rank: '出走前',
-        kimarite: '',
-        st: '-',
-        time: '',
-        note: `きょうの ${raceNo}（締切 ${deadline || '--:--'}）に ${boat}号艇で登場するよ！みんなで応援しよう！`
+        race: {
+          isPending: true,
+          raceNo,
+          raceName,
+          boat,
+          course: boat,
+          deadline,
+          rank: '出走前',
+          kimarite: '',
+          st: '-',
+          time: '',
+          note: `きょうの ${raceNo}（締切 ${deadline || '--:--'}）に ${boat}号艇で登場するよ！みんなで応援しよう！`
+        },
+        completedInSeries
       };
     }
 
-    // CORSプロキシ経由でのWEBページ取得
+    // 複数のCORSプロキシ経由で最新HTMLを取得（最新URL仕様＆キャッシュ回避付き）
     async function fetchHtmlWithFallback(targetUrl) {
-      const proxies = [];
+      const strategies = [];
       if (appState.customProxy && appState.customProxy.trim()) {
-        proxies.push(appState.customProxy.trim());
+        strategies.push({
+          name: 'カスタムプロキシ',
+          buildUrl: (u) => appState.customProxy.trim() + encodeURIComponent(u),
+          parseBody: async (res) => res.text()
+        });
       }
-      proxies.push(
-        'https://api.allorigins.win/raw?url=',
-        'https://corsproxy.io/?'
+      strategies.push(
+        {
+          name: 'corsproxy.io',
+          buildUrl: (u) => `https://corsproxy.io/?url=${encodeURIComponent(u)}`,
+          parseBody: async (res) => res.text()
+        },
+        {
+          name: 'allorigins(raw)',
+          buildUrl: (u) => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
+          parseBody: async (res) => res.text()
+        },
+        {
+          name: 'allorigins(json)',
+          buildUrl: (u) => `https://api.allorigins.win/get?url=${encodeURIComponent(u)}`,
+          parseBody: async (res) => {
+            const json = await res.json();
+            return json && json.contents ? json.contents : '';
+          }
+        },
+        {
+          name: 'codetabs',
+          buildUrl: (u) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`,
+          parseBody: async (res) => res.text()
+        }
       );
 
-      for (const proxy of proxies) {
+      for (const st of strategies) {
         try {
-          const fullUrl = proxy + encodeURIComponent(targetUrl);
-          appendLog(`取得試行: ${fullUrl}`);
+          const fullUrl = st.buildUrl(targetUrl);
+          appendLog(`取得試行 [${st.name}]: ${targetUrl}`);
           const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 7000);
-          const res = await fetch(fullUrl, { signal: controller.signal });
+          const timer = setTimeout(() => controller.abort(), 9000);
+          const res = await fetch(fullUrl, { signal: controller.signal, cache: 'no-store' });
           clearTimeout(timer);
           if (res.ok) {
-            const html = await res.text();
+            const html = await st.parseBody(res);
             if (html && html.includes('BOAT RACE')) {
               return html;
             }
           }
         } catch (err) {
-          appendLog(`プロキシ経由取得スキップ (${err.message})`, 'WARN');
+          appendLog(`[${st.name}] スキップ (${err.message})`, 'WARN');
         }
       }
       return null;
     }
 
-    // WEBから最新情報を取得してUIを更新するメイン関数（多重実行防止ロック付き）
+    // WEBから最新情報を取得してUIを更新するメイン関数（多重実行防止ロック＆段階取得付き）
     async function fetchLatestFromWeb(isManual = false) {
       if (appState.isFetching) return;
       appState.isFetching = true;
@@ -1944,13 +2118,11 @@
       const profileUrl = `https://www.boatrace.jp/owpc/pc/data/racersearch/profile?toban=${toban}`;
       const back3Url = `https://www.boatrace.jp/owpc/pc/data/racersearch/back3?toban=${toban}`;
       const seasonUrl = `https://www.boatrace.jp/owpc/pc/data/racersearch/season?toban=${toban}`;
+      const courseUrl = `https://www.boatrace.jp/owpc/pc/data/racersearch/course?toban=${toban}`;
 
       try {
-        const [profileHtml, back3Html, seasonHtml] = await Promise.all([
-          fetchHtmlWithFallback(profileUrl),
-          fetchHtmlWithFallback(back3Url),
-          fetchHtmlWithFallback(seasonUrl)
-        ]);
+        // ステップ1：最優先の出場予定・本日出走情報を取得
+        const profileHtml = await fetchHtmlWithFallback(profileUrl);
 
         let updatedAny = false;
         const today = getTodayJstInfo();
@@ -1962,6 +2134,17 @@
         let activeDayLabel = '本日';
         let profileTodayRaces = [];
 
+        // 既存の開催中スケジュール・確定済みレース結果を退避（先祖返り防止）
+        const prevOngoingSchedule = findActiveSchedule(appState.data.upcomingSchedules, today.slash);
+        const prevCompletedRacesMap = {};
+        if (appState.data.latestResult && appState.data.latestResult.raceDateParam === today.compact) {
+          (appState.data.latestResult.races || []).forEach(r => {
+            if (!r.isPending && r.raceNo) {
+              prevCompletedRacesMap[r.raceNo] = r;
+            }
+          });
+        }
+
         if (profileHtml) {
           const pData = parseBoatraceProfileHtml(profileHtml);
           if (pData) {
@@ -1972,12 +2155,18 @@
             appState.data.profile.toban = toban;
 
             if (pData.upcomingSchedules && pData.upcomingSchedules.length > 0) {
-              appState.data.upcomingSchedules = pData.upcomingSchedules;
+              const merged = [...pData.upcomingSchedules];
+              if (prevOngoingSchedule && !merged.some(s => s.startDate === prevOngoingSchedule.startDate && s.venue === prevOngoingSchedule.venue)) {
+                merged.unshift(prevOngoingSchedule);
+              }
+              appState.data.upcomingSchedules = merged;
             }
             if (pData.hasRaceToday && pData.todayJcd) {
               activeJcd = pData.todayJcd;
               activeVenue = pData.todayVenue || CODE_TO_VENUE_MAP[pData.todayJcd] || '';
               if (pData.todayHd) activeHd = pData.todayHd;
+              if (pData.todayTitle) activeTitle = pData.todayTitle;
+              if (pData.todayGrade) activeGrade = pData.todayGrade;
               profileTodayRaces = pData.todayRaces || [];
             }
 
@@ -1986,13 +2175,13 @@
           }
         }
 
-        // profileページで朝方「出走予定なし」表示でも、開催期間（出場予定）に今日が含まれていれば開催中と自動判定！
+        // 出場予定期間から本日開催中の大会を補完判定
         const activeSchedule = findActiveSchedule(appState.data.upcomingSchedules, today.slash);
         if (activeSchedule) {
           activeJcd = activeJcd || resolveVenueCode(activeSchedule.venue, activeSchedule.venueCode);
           activeVenue = activeVenue || activeSchedule.venue;
-          activeGrade = activeSchedule.grade || 'G1';
-          activeTitle = activeSchedule.title || '';
+          activeGrade = activeGrade || activeSchedule.grade || 'G1';
+          activeTitle = activeTitle || activeSchedule.title || '';
           activeDayLabel = getSeriesDayLabel(activeSchedule.startDate, activeSchedule.endDate, today.slash);
         }
 
@@ -2001,15 +2190,17 @@
           appState.data.todayStatus.hasRaceToday = true;
           appState.data.todayStatus.headline = `ボートレース${activeVenue} ${activeGrade} 出場中！`;
 
-          // レース一覧（raceindex）と得点率一覧（pointrank）を並列取得
-          const raceIndexUrl = `https://www.boatrace.jp/owpc/pc/race/raceindex?jcd=${activeJcd}&hd=${activeHd}`;
+          // ステップ2：得点率一覧（pointrank）・レース一覧（raceindex）・結果一覧（resultlist）を取得
           const pointRankUrl = `https://www.boatrace.jp/owpc/pc/race/pointrank?jcd=${activeJcd}&hd=${activeHd}`;
-          const [raceIndexHtml, pointRankHtml] = await Promise.all([
+          const raceIndexUrl = `https://www.boatrace.jp/owpc/pc/race/raceindex?jcd=${activeJcd}&hd=${activeHd}`;
+          const resultListUrl = `https://www.boatrace.jp/owpc/pc/race/resultlist?jcd=${activeJcd}&hd=${activeHd}`;
+          const [pointRankHtml, raceIndexHtml, resultListHtml] = await Promise.all([
+            fetchHtmlWithFallback(pointRankUrl),
             fetchHtmlWithFallback(raceIndexUrl),
-            fetchHtmlWithFallback(pointRankUrl)
+            fetchHtmlWithFallback(resultListUrl)
           ]);
 
-          // 1) 得点率一覧の反映（初日レース前などデータ未公開時は「集計まち」を正確にセット）
+          // 1) 得点率一覧の反映
           if (pointRankHtml) {
             const prData = parseBoatracePointRankHtml(pointRankHtml, toban);
             if (prData && prData.status === 'ready') {
@@ -2036,19 +2227,24 @@
                 venue: activeVenue,
                 grade: activeGrade,
                 seriesTitle: activeTitle || appState.data.liveStanding.seriesTitle,
-                updatedAtLabel: `${activeDayLabel} 集計まち（レース終了後に更新）`,
+                updatedAtLabel: `${activeDayLabel} 公式発表まち（レース終了後に更新）`,
                 rank: null,
                 totalRacers: 52,
                 pointRate: null,
                 totalPoints: 0,
                 deduction: 0,
                 border18Rate: '',
-                seriesRecord: ''
+                seriesRecord: appState.data.liveStanding.seriesRecord || ''
               };
               updatedAny = true;
-              appendLog('得点率一覧はレース終了前のため集計まち状態です。', 'INFO');
+              appendLog('得点率一覧は公式発表前のため集計まち状態です。', 'INFO');
             }
           }
+
+          // 結果一覧（resultlist）から全終了レースの着順を一括抽出
+          const resultListMap = resultListHtml
+            ? parseBoatraceResultListHtml(resultListHtml, appState.data.profile.name)
+            : {};
 
           // 2) 本日の出走レース一覧（raceindex 優先 + profile のリンク補完）
           let todayRaces = [];
@@ -2062,9 +2258,11 @@
             todayRaces = profileTodayRaces;
           }
 
-          // 各レースの結果（raceresult）または出走表（racelist）を並列取得して高速化
+          // ステップ3：各レースの結果（raceresult）または出走表（racelist）を取得
           if (todayRaces.length > 0) {
-            const raceResults = await Promise.all(todayRaces.map(async (rItem) => {
+            const completedMap = {};
+            const raceResults = [];
+            for (const rItem of todayRaces) {
               const resUrl = `https://www.boatrace.jp/owpc/pc/race/raceresult?rno=${rItem.rno}&jcd=${activeJcd}&hd=${activeHd}`;
               const resHtml = await fetchHtmlWithFallback(resUrl);
               let parsedRace = resHtml ? parseBoatraceResultHtml(resHtml, toban, rItem.rno) : null;
@@ -2073,11 +2271,14 @@
                 const listUrl = `https://www.boatrace.jp/owpc/pc/race/racelist?rno=${rItem.rno}&jcd=${activeJcd}&hd=${activeHd}`;
                 const listHtml = await fetchHtmlWithFallback(listUrl);
                 if (listHtml) {
-                  parsedRace = parseBoatraceRacelistHtml(listHtml, toban, rItem.rno, rItem);
+                  const listParsed = parseBoatraceRacelistHtml(listHtml, toban, rItem.rno, rItem);
+                  if (listParsed) {
+                    parsedRace = listParsed.race;
+                    Object.assign(completedMap, listParsed.completedInSeries);
+                  }
                 }
               }
 
-              // racelist取得に失敗しても raceindex の号艇・締切時刻で出走前カードを表示
               if (!parsedRace) {
                 parsedRace = {
                   isPending: true,
@@ -2093,11 +2294,58 @@
                   note: `きょうの ${rItem.raceNo}（締切 ${rItem.deadline || '--:--'}）に ${rItem.boat || 1}号艇で登場するよ！みんなで応援しよう！`
                 };
               }
-              return parsedRace;
-            }));
+              raceResults.push(parsedRace);
+            }
 
-            if (raceResults.length > 0) {
+            // raceresultが空だった場合でも、resultlist・今節成績・既存確定結果から自動補完（先祖返り防止）
+            const mergedRaces = raceResults.map(r => {
+              if (r.isPending && completedMap[r.raceNo]) {
+                const comp = completedMap[r.raceNo];
+                return {
+                  ...r,
+                  isPending: false,
+                  course: comp.course || r.boat,
+                  st: comp.st || '-',
+                  rank: comp.rank,
+                  note: comp.rank === '1着'
+                    ? `${r.boat}号艇から見事1着ゴール！おめでとう！`
+                    : `${r.boat}号艇からST ${comp.st}で走って${comp.rank}ゴール！つぎのレースも応援しよう！`
+                };
+              }
+              if (r.isPending && resultListMap[r.raceNo]) {
+                const rl = resultListMap[r.raceNo];
+                return {
+                  ...r,
+                  isPending: false,
+                  boat: rl.boat || r.boat,
+                  course: rl.boat || r.boat,
+                  rank: rl.rank,
+                  kimarite: rl.kimarite || '',
+                  note: rl.rank === '1着'
+                    ? `${rl.boat || r.boat}号艇から見事1着ゴール！おめでとう！`
+                    : `${rl.boat || r.boat}号艇から力走して${rl.rank}ゴール！つぎのレースも応援しよう！`
+                };
+              }
+              if (r.isPending && prevCompletedRacesMap[r.raceNo]) {
+                return prevCompletedRacesMap[r.raceNo];
+              }
+              return r;
+            });
+
+            // 完了済みレースの着順から今節着順文字列を補完
+            const completedRanks = mergedRaces
+              .filter(r => !r.isPending && r.rank)
+              .map(r => String(r.rank).replace('着', ''))
+              .join('');
+
+            if (mergedRaces.length > 0) {
               const dateFormatted = `${activeHd.slice(0, 4)}/${activeHd.slice(4, 6)}/${activeHd.slice(6, 8)}`;
+              const seriesRecordVal = (appState.data.liveStanding.seriesRecord && appState.data.liveStanding.seriesRecord.length >= completedRanks.length)
+                ? appState.data.liveStanding.seriesRecord
+                : completedRanks;
+              if (seriesRecordVal) {
+                appState.data.liveStanding.seriesRecord = seriesRecordVal;
+              }
               appState.data.latestResult = {
                 ...appState.data.latestResult,
                 dateLabel: `${dateFormatted}（${activeDayLabel}）${activeVenue} ${activeGrade}`,
@@ -2106,10 +2354,16 @@
                 raceDateParam: activeHd,
                 grade: activeGrade,
                 seriesTitle: activeTitle || appState.data.latestResult.seriesTitle,
-                seriesRecord: appState.data.liveStanding.seriesRecord || '',
-                races: raceResults
+                seriesRecord: seriesRecordVal,
+                races: mergedRaces
               };
-              appState.data.todayStatus.subtext = `きょうは ${raceResults.map(r => `${r.raceNo}(${r.boat}号艇${r.deadline ? '・' + r.deadline : ''})`).join(' と ')} に出場！`;
+
+              const summaryParts = mergedRaces.map(r =>
+                r.isPending
+                  ? `${r.raceNo}(${r.boat}号艇${r.deadline ? '・' + r.deadline : ''})`
+                  : `${r.raceNo}(${r.rank})`
+              );
+              appState.data.todayStatus.subtext = `きょうのレース：${summaryParts.join(' / ')}`;
               updatedAny = true;
             }
           }
@@ -2121,6 +2375,13 @@
             appState.data.todayStatus.subtext = `つぎは ${next.startDate.slice(5)}〜 ${next.venue}で走るよ！`;
           }
         }
+
+        // ステップ4：過去3節成績・期別成績・コース別成績を取得
+        const [back3Html, seasonHtml, courseHtml] = await Promise.all([
+          fetchHtmlWithFallback(back3Url),
+          fetchHtmlWithFallback(seasonUrl),
+          fetchHtmlWithFallback(courseUrl)
+        ]);
 
         if (back3Html) {
           const bData = parseBoatraceBack3Html(back3Html);
@@ -2148,29 +2409,38 @@
           }
         }
 
+        if (courseHtml) {
+          const cData = parseBoatraceCourseHtml(courseHtml);
+          if (cData) {
+            appState.data.courseStats = cData;
+            updatedAny = true;
+            appendLog('コース別成績HTMLの解析に成功しました。', 'SUCCESS');
+          }
+        }
+
         const nowStr = new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' });
         document.getElementById('last-updated').textContent = `かくにん: ${nowStr}`;
 
         if (updatedAny) {
-          appState.lastSyncSource = 'BOAT RACE公式WEBリアルタイム取得';
+          appState.lastSyncSource = 'WEB最新取得（boatrace.jp）';
           statusDot.className = 'w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-emerald-200 shrink-0';
-          statusText.textContent = 'さいしんの公式データを表示中！';
-          saveStateToStorage();
+          statusText.textContent = '🟢 WEBからさいしんの公式データを取得したよ！';
           renderDashboard();
-          if (isManual) showToast('✨ さいしんのレース情報にこうしんしたよ！', 'success');
+          if (isManual) showToast('✨ WEBからさいしんのレース情報にこうしんしたよ！', 'success');
         } else {
-          appState.lastSyncSource = '公式データキャッシュ';
+          appState.lastSyncSource = '公式保存データ（2026/12/03 15:39確認済）';
           statusDot.className = 'w-3 h-3 rounded-full bg-amber-400 ring-2 ring-amber-200 shrink-0';
-          statusText.textContent = '公式データを表示中（じゅんびOK！）';
+          statusText.textContent = '🟡 公式保存データを表示中（通信制限時は⚙️ログを確認）';
           renderDashboard();
           if (isManual) {
-            showToast('📘 最新の公式データを表示しているよ！', 'info');
+            showToast('📘 通信が混み合っているため、最新の公式保存データを表示中だよ！', 'warning');
           }
         }
       } catch (err) {
         appendLog(`取得処理例外: ${err.message}`, 'ERROR');
+        appState.lastSyncSource = '公式保存データ（通信エラー時フォールバック）';
         statusDot.className = 'w-3 h-3 rounded-full bg-amber-400 shrink-0';
-        statusText.textContent = '公式データを表示中！';
+        statusText.textContent = '🟡 公式保存データを表示中！';
         renderDashboard();
       } finally {
         appState.isFetching = false;
@@ -2183,10 +2453,10 @@
     function resetToSeki() {
       document.getElementById('input-toban').value = '4851';
       appState.toban = '4851';
+      savePrefs();
       appState.data = JSON.parse(JSON.stringify(DEFAULT_SEKI_DATA));
-      saveStateToStorage();
       renderDashboard();
-      showToast('🚤 関 浩哉選手(4851)のデータにもどしたよ！', 'info');
+      showToast('🚤 関 浩哉選手(4851)の最新データにもどしたよ！', 'info');
     }
 
     function saveSettingsAndFetch() {
@@ -2198,16 +2468,30 @@
       }
       appState.toban = tobanVal;
       appState.customProxy = proxyVal;
-      saveStateToStorage();
+      savePrefs();
       toggleModal('modal-settings', false);
       fetchLatestFromWeb(true);
     }
 
-    // 初期化実行
+    // 初期化実行（1分ごとに締切カウントダウンを自動更新）
     window.addEventListener('DOMContentLoaded', () => {
-      loadSavedState();
-      renderDashboard();
-      fetchLatestFromWeb(false);
+      try {
+        loadSavedPrefs();
+        document.getElementById('input-toban').value = appState.toban;
+        document.getElementById('input-proxy').value = appState.customProxy;
+        renderDashboard();
+        fetchLatestFromWeb(false);
+
+        setInterval(() => {
+          if (!appState.isFetching && appState.data.todayStatus && appState.data.todayStatus.hasRaceToday) {
+            renderDashboard();
+          }
+        }, 60000);
+      } catch (e) {
+        console.error('初期化エラー:', e);
+        const statusText = document.getElementById('status-text');
+        if (statusText) statusText.textContent = '⚠️ 初期化中にエラーが発生しました';
+      }
     });
   </script>
 </body>

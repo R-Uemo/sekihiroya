@@ -1,7 +1,7 @@
 {
  "version": 2,
  "toban": "4851",
- "generatedAt": "2026-12-16T21:22:09+09:00",
+ "generatedAt": "2026-12-16T22:37:22+09:00",
  "date": "2026-12-16",
  "profile": {
   "name": "関 浩哉",
@@ -69,14 +69,14 @@
   }
  ],
  "standing": {
-  "asOf": "2日目12R終了時点",
-  "rank": 22,
-  "total": 54,
+  "asOf": "2日目終了時点",
+  "rank": 27,
+  "total": 60,
   "rate": 5.33,
   "record": "145",
   "points": 16,
   "minus": 0,
-  "border18": 5.67
+  "border18": null
  },
  "tomorrow": {
   "date": "2026-12-17",
@@ -85,7 +85,23 @@
   "grade": "SG",
   "title": "第41回グランプリ/グランプリシリーズ",
   "dayLabel": "3日目",
-  "races": []
+  "races": [
+   {
+    "rno": 9,
+    "boat": 6,
+    "deadline": "18:56",
+    "members": [
+     "大上 卓人",
+     "西村 拓也",
+     "遠藤 エミ",
+     "瓜生 正義",
+     "稲田 浩二",
+     "関 浩哉"
+    ],
+    "status": "before",
+    "raceName": "予選"
+   }
+  ]
  },
  "upcoming": [
   {

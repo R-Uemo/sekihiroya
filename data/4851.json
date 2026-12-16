@@ -1,8 +1,8 @@
 {
  "version": 2,
  "toban": "4851",
- "generatedAt": "2026-12-16T23:28:36+09:00",
- "date": "2026-12-16",
+ "generatedAt": "2026-12-17T07:27:14+09:00",
+ "date": "2026-12-17",
  "profile": {
   "name": "関 浩哉",
   "kana": "セキ ヒロヤ",
@@ -43,29 +43,23 @@
     "label": "最終日"
    }
   ],
-  "todayLabel": "2日目"
+  "todayLabel": "3日目"
  },
  "todayRaces": [
   {
-   "rno": 1,
-   "boat": 5,
-   "deadline": "14:58",
+   "rno": 9,
+   "boat": 6,
+   "deadline": "18:56",
    "members": [
-    "田中 駿兵",
-    "豊田 健士郎",
-    "新開 航",
     "大上 卓人",
-    "関 浩哉",
-    "森高 一真"
+    "西村 拓也",
+    "遠藤 エミ",
+    "瓜生 正義",
+    "稲田 浩二",
+    "関 浩哉"
    ],
-   "status": "done",
-   "raceName": "予選",
-   "rank": 5,
-   "rankText": "5着",
-   "course": 5,
-   "st": ".17",
-   "time": "1'53\"1",
-   "kimarite": ""
+   "status": "before",
+   "raceName": "予選"
   }
  ],
  "standing": {
@@ -79,29 +73,13 @@
   "border18": null
  },
  "tomorrow": {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "jcd": "24",
   "venue": "大村",
   "grade": "SG",
   "title": "第41回グランプリ/グランプリシリーズ",
-  "dayLabel": "3日目",
-  "races": [
-   {
-    "rno": 9,
-    "boat": 6,
-    "deadline": "18:56",
-    "members": [
-     "大上 卓人",
-     "西村 拓也",
-     "遠藤 エミ",
-     "瓜生 正義",
-     "稲田 浩二",
-     "関 浩哉"
-    ],
-    "status": "before",
-    "raceName": "予選"
-   }
-  ]
+  "dayLabel": "4日目",
+  "races": []
  },
  "upcoming": [
   {
@@ -251,6 +229,6 @@
    "entry": 18.7
   }
  ],
- "slowDate": "2026-12-16",
+ "slowDate": "2026-12-17",
  "errors": []
 }

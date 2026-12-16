@@ -1,0 +1,75 @@
+name: update-data
+
+# 公式サイトから data/4851.json を作り直し、ページ（GitHub Pages）に出す。
+# 時刻は UTC。日本時間 7:00〜22:40 に 20 分ごと（GitHub の混雑で 10〜30 分遅れることがある）。
+# ページの仕組み（index.html など）を push したときも、同じ流れで出し直す。
+on:
+  schedule:
+    - cron: "*/20 22-23,0-13 * * *"
+  push:
+    branches: [main]
+    paths-ignore: ["data/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 公式サイトから取得
+        id: fetch
+        continue-on-error: true
+        run: python scripts/update_data.py 4851
+
+      - name: 取れたらコミット（次の回が前回の値として使う）
+        if: steps.fetch.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if ! git diff --cached --quiet; then
+            git commit -q -m "データ更新 $(TZ=Asia/Tokyo date '+%m/%d %H:%M')"
+            git pull -q --rebase
+            git push -q
+          fi
+
+      - name: 取れなかったら前回のデータに戻す
+        if: steps.fetch.outcome != 'success'
+        run: git checkout -- data/
+
+      - name: 公開するファイルをまとめる
+        run: |
+          mkdir -p _site
+          cp index.html manifest.webmanifest _site/
+          cp -r data icons _site/
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+      - name: 取得の失敗を知らせる
+        if: steps.fetch.outcome != 'success'
+        run: |
+          echo "::warning::公式サイトから取得できませんでした（ページは前回のデータのまま）"
+          exit 1

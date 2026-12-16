@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#0369a1"/>
+    </linearGradient>
+  </defs>
+  <rect width="180" height="180" fill="url(#sky)"/>
+  <path d="M0 112 Q45 96 90 112 T180 112 V180 H0Z" fill="#ffffff" fill-opacity=".2"/>
+  <path d="M22 38 l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z" fill="#fde047"/>
+  <path d="M148 30 l3 6 7 1-5 4 2 7-7-4-6 4 2-7-5-4 7-1z" fill="#fde047"/>
+  <!-- ボート -->
+  <path d="M34 92 H140 Q150 92 146 100 L138 108 H46 Z" fill="#facc15" stroke="#0f172a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M70 92 V74 Q70 68 78 68 H104 Q112 68 116 76 L124 92" fill="#ffffff" stroke="#0f172a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="92" cy="62" r="8" fill="#ef4444" stroke="#0f172a" stroke-width="3"/>
+  <path d="M24 104 q8 6 16 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <rect x="30" y="124" width="120" height="40" rx="20" fill="#fef08a"/>
+  <text x="90" y="153" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="29" fill="#0f172a">4851</text>
+</svg>

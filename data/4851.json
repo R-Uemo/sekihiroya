@@ -1,7 +1,7 @@
 {
  "version": 2,
  "toban": "4851",
- "generatedAt": "2026-12-17T20:16:54+09:00",
+ "generatedAt": "2026-12-17T20:57:06+09:00",
  "date": "2026-12-17",
  "profile": {
   "name": "関 浩哉",
@@ -69,9 +69,9 @@
   }
  ],
  "standing": {
-  "asOf": "3日目10R終了時点",
+  "asOf": "3日目12R終了時点",
   "rank": 17,
-  "total": 59,
+  "total": 71,
   "rate": 6.0,
   "record": "1452",
   "points": 24,

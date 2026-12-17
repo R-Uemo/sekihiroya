@@ -1,7 +1,7 @@
 {
  "version": 2,
  "toban": "4851",
- "generatedAt": "2026-12-17T18:40:28+09:00",
+ "generatedAt": "2026-12-17T19:36:23+09:00",
  "date": "2026-12-17",
  "profile": {
   "name": "関 浩哉",
@@ -58,17 +58,23 @@
     "稲田 浩二",
     "関 浩哉"
    ],
-   "status": "before",
-   "raceName": "予選"
+   "status": "done",
+   "raceName": "予選",
+   "rank": 2,
+   "rankText": "2着",
+   "course": 6,
+   "st": ".13",
+   "time": "1'49\"9",
+   "kimarite": ""
   }
  ],
  "standing": {
-  "asOf": "3日目8R終了時点",
-  "rank": 24,
-  "total": 60,
-  "rate": 5.33,
-  "record": "145",
-  "points": 16,
+  "asOf": "3日目9R終了時点",
+  "rank": 17,
+  "total": 59,
+  "rate": 6.0,
+  "record": "1452",
+  "points": 24,
   "minus": 0,
   "border18": null
  },

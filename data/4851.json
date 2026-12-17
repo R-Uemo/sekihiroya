@@ -1,8 +1,8 @@
 {
  "version": 2,
  "toban": "4851",
- "generatedAt": "2026-12-17T22:50:17+09:00",
- "date": "2026-12-17",
+ "generatedAt": "2026-12-18T07:26:56+09:00",
+ "date": "2026-12-18",
  "profile": {
   "name": "関 浩哉",
   "kana": "セキ ヒロヤ",
@@ -43,29 +43,23 @@
     "label": "最終日"
    }
   ],
-  "todayLabel": "3日目"
+  "todayLabel": "4日目"
  },
  "todayRaces": [
   {
-   "rno": 9,
-   "boat": 6,
-   "deadline": "18:56",
+   "rno": 2,
+   "boat": 2,
+   "deadline": "15:27",
    "members": [
-    "大上 卓人",
-    "西村 拓也",
-    "遠藤 エミ",
-    "瓜生 正義",
-    "稲田 浩二",
-    "関 浩哉"
+    "吉田 裕平",
+    "関 浩哉",
+    "石渡 鉄兵",
+    "小池 修平",
+    "川野 芽唯",
+    "茅原 悠紀"
    ],
-   "status": "done",
-   "raceName": "予選",
-   "rank": 2,
-   "rankText": "2着",
-   "course": 6,
-   "st": ".13",
-   "time": "1'49\"9",
-   "kimarite": ""
+   "status": "before",
+   "raceName": "予選"
   }
  ],
  "standing": {
@@ -79,29 +73,13 @@
   "border18": null
  },
  "tomorrow": {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "jcd": "24",
   "venue": "大村",
   "grade": "SG",
   "title": "第41回グランプリ/グランプリシリーズ",
-  "dayLabel": "4日目",
-  "races": [
-   {
-    "rno": 2,
-    "boat": 2,
-    "deadline": "15:27",
-    "members": [
-     "吉田 裕平",
-     "関 浩哉",
-     "石渡 鉄兵",
-     "小池 修平",
-     "川野 芽唯",
-     "茅原 悠紀"
-    ],
-    "status": "before",
-    "raceName": "予選"
-   }
-  ]
+  "dayLabel": "5日目",
+  "races": []
  },
  "upcoming": [
   {
@@ -135,6 +113,22 @@
    "venue": "桐生",
    "grade": "G1",
    "title": "関東地区選手権"
+  },
+  {
+   "start": "2027-03-01",
+   "end": "2027-03-06",
+   "jcd": "06",
+   "venue": "浜名湖",
+   "grade": "G1",
+   "title": "浜名湖賞 開設73周年記念"
+  },
+  {
+   "start": "2027-03-10",
+   "end": "2027-03-15",
+   "jcd": "02",
+   "venue": "戸田",
+   "grade": "G1",
+   "title": "TODA PRIDE 開設70周年記念"
   }
  ],
  "past3": [
@@ -251,6 +245,6 @@
    "entry": 18.7
   }
  ],
- "slowDate": "2026-12-17",
+ "slowDate": "2026-12-18",
  "errors": []
 }

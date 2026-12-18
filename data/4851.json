@@ -1,8 +1,8 @@
 {
  "version": 2,
  "toban": "4851",
- "generatedAt": "2026-12-18T22:44:26+09:00",
- "date": "2026-12-18",
+ "generatedAt": "2026-12-19T07:25:38+09:00",
+ "date": "2026-12-19",
  "profile": {
   "name": "関 浩哉",
   "kana": "セキ ヒロヤ",
@@ -43,29 +43,23 @@
     "label": "最終日"
    }
   ],
-  "todayLabel": "4日目"
+  "todayLabel": "5日目"
  },
  "todayRaces": [
   {
-   "rno": 2,
-   "boat": 2,
-   "deadline": "15:27",
+   "rno": 8,
+   "boat": 4,
+   "deadline": "18:22",
    "members": [
-    "吉田 裕平",
+    "桐生 順平",
+    "新田 雄史",
+    "島村 隆幸",
     "関 浩哉",
-    "石渡 鉄兵",
-    "小池 修平",
-    "川野 芽唯",
-    "茅原 悠紀"
+    "篠崎 仁志",
+    "藤原 啓史朗"
    ],
-   "status": "done",
-   "raceName": "予選",
-   "rank": 2,
-   "rankText": "2着",
-   "course": 2,
-   "st": ".13",
-   "time": "1'49\"5",
-   "kimarite": ""
+   "status": "before",
+   "raceName": "準優勝戦"
   }
  ],
  "standing": {
@@ -79,29 +73,13 @@
   "border18": null
  },
  "tomorrow": {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "jcd": "24",
   "venue": "大村",
   "grade": "SG",
   "title": "第41回グランプリ/グランプリシリーズ",
-  "dayLabel": "5日目",
-  "races": [
-   {
-    "rno": 8,
-    "boat": 4,
-    "deadline": "18:22",
-    "members": [
-     "桐生 順平",
-     "新田 雄史",
-     "島村 隆幸",
-     "関 浩哉",
-     "篠崎 仁志",
-     "藤原 啓史朗"
-    ],
-    "status": "before",
-    "raceName": "準優勝戦"
-   }
-  ]
+  "dayLabel": "最終日",
+  "races": []
  },
  "upcoming": [
   {
@@ -267,6 +245,6 @@
    "entry": 18.7
   }
  ],
- "slowDate": "2026-12-18",
+ "slowDate": "2026-12-19",
  "errors": []
 }

@@ -1,7 +1,7 @@
 {
  "version": 2,
  "toban": "4851",
- "generatedAt": "2026-12-18T15:16:41+09:00",
+ "generatedAt": "2026-12-18T16:29:37+09:00",
  "date": "2026-12-18",
  "profile": {
   "name": "関 浩哉",
@@ -58,19 +58,25 @@
     "川野 芽唯",
     "茅原 悠紀"
    ],
-   "status": "before",
-   "raceName": "予選"
+   "status": "done",
+   "raceName": "予選",
+   "rank": 2,
+   "rankText": "2着",
+   "course": 2,
+   "st": ".13",
+   "time": "1'49\"5",
+   "kimarite": ""
   }
  ],
  "standing": {
-  "asOf": "4日目1R終了時点",
-  "rank": 16,
+  "asOf": "4日目3R終了時点",
+  "rank": 14,
   "total": 71,
-  "rate": 6.0,
-  "record": "1452",
-  "points": 24,
+  "rate": 6.4,
+  "record": "14522",
+  "points": 32,
   "minus": 0,
-  "border18": null
+  "border18": 6.0
  },
  "tomorrow": {
   "date": "2026-12-19",

@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: https://r-uemo.github.io/sekihiroya/
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -67,6 +67,18 @@ jobs:
           path: _site
       - id: deploy
         uses: actions/deploy-pages@v4
+        continue-on-error: true   # GitHub 側の一時的な不調（500 など）で落ちることがあるので、もう一度試す
+
+      - name: 公開をやり直す
+        if: steps.deploy.outcome == 'failure'
+        run: |
+          echo "::warning::公開に失敗したので 60 秒後にやり直します"
+          sleep 60
+
+      - id: deploy2
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true   # それでもだめなら警告だけ（データは保存済みで、次の回が出し直す）
 
       - name: 取得の失敗を知らせる
         if: steps.fetch.outcome != 'success'

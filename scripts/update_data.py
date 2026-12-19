@@ -51,7 +51,7 @@ def get(path: str) -> str | None:
         time.sleep(wait)
     _last = time.monotonic()
     url = BASE + path
-    for attempt in range(2):
+    for attempt in range(3):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "ja"})
             with urllib.request.urlopen(req, timeout=30) as res:
@@ -62,10 +62,11 @@ def get(path: str) -> str | None:
                 (_save_dir / f"{name}.html").write_text(body, encoding="utf-8")
             return body
         except OSError as e:
-            if attempt == 1:
+            if attempt == 2:
                 errors.append(f"取得失敗 {path}: {e}")
             else:
-                time.sleep(5)
+                # 公式サイトが GitHub のサーバーに一時的に 403 を返すことがあるので、間をあけてやり直す
+                time.sleep(20 if attempt == 0 else 45)
     return None
 
 

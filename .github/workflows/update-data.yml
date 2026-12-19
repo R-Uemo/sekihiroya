@@ -71,5 +71,14 @@ jobs:
       - name: 取得の失敗を知らせる
         if: steps.fetch.outcome != 'success'
         run: |
-          echo "::warning::公式サイトから取得できませんでした（ページは前回のデータのまま）"
-          exit 1
+          # 1回だけの失敗（公式サイトの一時的な拒否）は警告だけ。データが3時間以上古いときだけ失敗にしてメールで知らせる
+          python - <<'PY'
+          import json, datetime, sys
+          d = json.load(open("data/4851.json", encoding="utf-8"))
+          age = datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(d["generatedAt"])
+          h = age.total_seconds() / 3600
+          if h >= 3:
+              print(f"::error::公式サイトから{h:.1f}時間取得できていません（ページは前回のデータのまま）")
+              sys.exit(1)
+          print(f"::warning::今回は取得できませんでした（前回の更新は{h:.1f}時間前。ページは前回のデータのまま）")
+          PY

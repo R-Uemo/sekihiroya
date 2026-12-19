@@ -46,7 +46,7 @@ jobs:
           git add data/
           if ! git diff --cached --quiet; then
             git commit -q -m "データ更新 $(TZ=Asia/Tokyo date '+%m/%d %H:%M')"
-            git pull -q --rebase
+            git pull -q --rebase -X theirs
             git push -q
           fi
 

@@ -71,11 +71,15 @@ jobs:
       - name: 取得の失敗を知らせる
         if: steps.fetch.outcome != 'success'
         run: |
-          # 1回だけの失敗（公式サイトの一時的な拒否）は警告だけ。データが3時間以上古いときだけ失敗にしてメールで知らせる
+          # 1回だけの失敗（公式サイトの一時的な拒否）は警告だけ。日中にデータが3時間以上古いときだけ失敗にしてメールで知らせる
           python - <<'PY'
           import json, datetime, sys
           d = json.load(open("data/4851.json", encoding="utf-8"))
-          age = datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(d["generatedAt"])
+          # 夜間（日本時間 22:40〜7:00）は動かないので、その時間は数えない（朝は 6:40 から数える）
+          jst = datetime.timezone(datetime.timedelta(hours=9))
+          now = datetime.datetime.now(jst)
+          start = now.replace(hour=6, minute=40, second=0, microsecond=0)
+          age = now - max(datetime.datetime.fromisoformat(d["generatedAt"]), start)
           h = age.total_seconds() / 3600
           if h >= 3:
               print(f"::error::公式サイトから{h:.1f}時間取得できていません（ページは前回のデータのまま）")

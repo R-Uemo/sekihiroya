@@ -1,7 +1,7 @@
 {
  "version": 2,
  "toban": "4851",
- "generatedAt": "2026-12-20T17:57:41+09:00",
+ "generatedAt": "2026-12-20T18:31:42+09:00",
  "date": "2026-12-20",
  "profile": {
   "name": "関 浩哉",
@@ -79,8 +79,14 @@
     "豊田 健士郎",
     "萩原 秀人"
    ],
-   "status": "before",
-   "raceName": "特別選抜戦"
+   "status": "done",
+   "raceName": "特別選抜戦",
+   "rank": 3,
+   "rankText": "3着",
+   "course": 2,
+   "st": ".10",
+   "time": "1'50\"5",
+   "kimarite": ""
   }
  ],
  "standing": {

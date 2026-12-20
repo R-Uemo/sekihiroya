@@ -1,7 +1,7 @@
 {
  "version": 2,
  "toban": "4851",
- "generatedAt": "2026-12-20T16:16:57+09:00",
+ "generatedAt": "2026-12-20T17:01:43+09:00",
  "date": "2026-12-20",
  "profile": {
   "name": "関 浩哉",
@@ -58,8 +58,14 @@
     "岩瀬 裕亮",
     "湯川 浩司"
    ],
-   "status": "before",
-   "raceName": "一般戦"
+   "status": "done",
+   "raceName": "一般戦",
+   "rank": 6,
+   "rankText": "6着",
+   "course": 3,
+   "st": ".21",
+   "time": "1'55\"6",
+   "kimarite": ""
   },
   {
    "rno": 8,

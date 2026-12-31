@@ -1,8 +1,8 @@
 {
  "version": 2,
  "toban": "4851",
- "generatedAt": "2026-12-31T18:35:06+09:00",
- "date": "2026-12-31",
+ "generatedAt": "2027-01-01T02:29:38+09:00",
+ "date": "2027-01-01",
  "profile": {
   "name": "関 浩哉",
   "kana": "セキ ヒロヤ",
@@ -13,7 +13,15 @@
  "series": null,
  "todayRaces": [],
  "standing": null,
- "tomorrow": null,
+ "tomorrow": {
+  "date": "2027-01-02",
+  "jcd": "01",
+  "venue": "桐生",
+  "grade": "一般",
+  "title": "第60回スポーツニッポン杯 第55回群馬ダービー",
+  "dayLabel": "初日",
+  "races": []
+ },
  "upcoming": [
   {
    "start": "2027-01-02",
@@ -177,6 +185,6 @@
    "entry": 18.7
   }
  ],
- "slowDate": "2026-12-31",
+ "slowDate": "2027-01-01",
  "errors": []
 }

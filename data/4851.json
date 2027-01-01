@@ -1,8 +1,8 @@
 {
  "version": 2,
  "toban": "4851",
- "generatedAt": "2027-01-01T19:11:35+09:00",
- "date": "2027-01-01",
+ "generatedAt": "2027-01-02T03:18:30+09:00",
+ "date": "2027-01-02",
  "profile": {
   "name": "関 浩哉",
   "kana": "セキ ヒロヤ",
@@ -13,46 +13,7 @@
  "series": null,
  "todayRaces": [],
  "standing": null,
- "tomorrow": {
-  "date": "2027-01-02",
-  "jcd": "01",
-  "venue": "桐生",
-  "grade": "一般",
-  "title": "第60回スポーツニッポン杯 第55回群馬ダービー",
-  "dayLabel": "初日",
-  "races": [
-   {
-    "rno": 8,
-    "boat": 5,
-    "deadline": "18:46",
-    "members": [
-     "大澤 普司",
-     "門間 雄大",
-     "生方 靖亜",
-     "伏島 祐介",
-     "関 浩哉",
-     "栗原 一馬"
-    ],
-    "status": "before",
-    "raceName": "ドラドキ5"
-   },
-   {
-    "rno": 12,
-    "boat": 3,
-    "deadline": "20:45",
-    "members": [
-     "毒島 誠",
-     "久田 敏之",
-     "関 浩哉",
-     "金子 拓矢",
-     "土屋 智則",
-     "塚越 海斗"
-    ],
-    "status": "before",
-    "raceName": "ドリーム戦"
-   }
-  ]
- },
+ "tomorrow": null,
  "upcoming": [
   {
    "start": "2027-01-02",
@@ -168,54 +129,54 @@
   "title": "第53回上毛新聞社杯"
  },
  "season": {
-  "period": "2025/11/01-2026/04/30",
-  "winRate": "7.49",
-  "quinella": "50.40%",
-  "trio": "66.35%",
-  "runs": "107",
-  "finals": "7",
-  "wins": "2",
+  "period": "2026/05/01-2026/10/31",
+  "winRate": "7.50",
+  "quinella": "48.00%",
+  "trio": "65.35%",
+  "runs": "127",
+  "finals": "5",
+  "wins": "1",
   "avgSt": "0.13",
-  "firstRate": "27.1%"
+  "firstRate": "30.7%"
  },
  "course": [
   {
    "course": 1,
-   "trio": 95.2,
-   "st": "0.13",
-   "entry": 19.6
+   "trio": 91.3,
+   "st": "0.12",
+   "entry": 18.1
   },
   {
    "course": 2,
-   "trio": 66.7,
-   "st": "0.15",
-   "entry": 16.8
+   "trio": 69.6,
+   "st": "0.11",
+   "entry": 18.1
   },
   {
    "course": 3,
-   "trio": 70.0,
+   "trio": 63.2,
    "st": "0.14",
-   "entry": 18.7
+   "entry": 15.0
   },
   {
    "course": 4,
    "trio": 66.7,
-   "st": "0.12",
-   "entry": 14.0
+   "st": "0.14",
+   "entry": 16.5
   },
   {
    "course": 5,
-   "trio": 69.2,
-   "st": "0.10",
-   "entry": 12.1
+   "trio": 55.0,
+   "st": "0.14",
+   "entry": 15.7
   },
   {
    "course": 6,
-   "trio": 30.0,
-   "st": "0.13",
-   "entry": 18.7
+   "trio": 42.9,
+   "st": "0.14",
+   "entry": 16.5
   }
  ],
- "slowDate": "2027-01-01",
+ "slowDate": "2027-01-02",
  "errors": []
 }

@@ -1,7 +1,7 @@
 {
  "version": 2,
  "toban": "4851",
- "generatedAt": "2027-01-02T03:18:30+09:00",
+ "generatedAt": "2027-01-02T11:26:24+09:00",
  "date": "2027-01-02",
  "profile": {
   "name": "関 浩哉",
@@ -10,19 +10,84 @@
   "branch": "群馬支部",
   "term": "115期"
  },
- "series": null,
- "todayRaces": [],
- "standing": null,
- "tomorrow": null,
- "upcoming": [
+ "series": {
+  "jcd": "01",
+  "venue": "桐生",
+  "grade": "一般",
+  "title": "第60回スポーツニッポン杯 第55回群馬ダービー",
+  "start": "2027-01-02",
+  "end": "2027-01-07",
+  "days": [
+   {
+    "date": "2027-01-02",
+    "label": "初日"
+   },
+   {
+    "date": "2027-01-03",
+    "label": "2日目"
+   },
+   {
+    "date": "2027-01-04",
+    "label": "3日目"
+   },
+   {
+    "date": "2027-01-05",
+    "label": "4日目"
+   },
+   {
+    "date": "2027-01-06",
+    "label": "5日目"
+   },
+   {
+    "date": "2027-01-07",
+    "label": "最終日"
+   }
+  ],
+  "todayLabel": "初日"
+ },
+ "todayRaces": [
   {
-   "start": "2027-01-02",
-   "end": "2027-01-07",
-   "jcd": "01",
-   "venue": "桐生",
-   "grade": "一般",
-   "title": "第60回スポーツニッポン杯 第55回群馬ダービー"
+   "rno": 8,
+   "boat": 5,
+   "deadline": "18:46",
+   "members": [
+    "大澤 普司",
+    "門間 雄大",
+    "生方 靖亜",
+    "伏島 祐介",
+    "関 浩哉",
+    "栗原 一馬"
+   ],
+   "status": "before",
+   "raceName": "ドラドキ5"
   },
+  {
+   "rno": 12,
+   "boat": 3,
+   "deadline": "20:45",
+   "members": [
+    "毒島 誠",
+    "久田 敏之",
+    "関 浩哉",
+    "金子 拓矢",
+    "土屋 智則",
+    "塚越 海斗"
+   ],
+   "status": "before",
+   "raceName": "ドリーム戦"
+  }
+ ],
+ "standing": null,
+ "tomorrow": {
+  "date": "2027-01-03",
+  "jcd": "01",
+  "venue": "桐生",
+  "grade": "一般",
+  "title": "第60回スポーツニッポン杯 第55回群馬ダービー",
+  "dayLabel": "2日目",
+  "races": []
+ },
+ "upcoming": [
   {
    "start": "2027-01-19",
    "end": "2027-01-24",
